@@ -511,6 +511,30 @@ function renderExam() {
 }
 
 /* ---------- help ---------- */
+/* ---------- voice test (#voicetest): shows what the device's speech engine does ---------- */
+function renderVoiceTest() {
+  const S = window.speechSynthesis; loadVoices();
+  const it = voices.filter(v => /^it/i.test(v.lang)), pick = italianVoice();
+  let h = `<h2>Voice test</h2><p>Tap a button and watch the log. If the log says <b>started</b> and <b>finished</b> but you heard nothing, the phone muted it: on iPhone, flip the silent switch off and turn the volume up.</p>
+  <p class="small muted">Speech available: <b>${S ? "yes" : "no"}</b> · voices: <b>${voices.length}</b> · Italian: <b>${it.map(v => v.name + (v.localService ? "" : " (online)")).join(", ") || "none"}</b> · chosen: <b>${pick ? pick.name : "none"}</b></p>
+  <p><button class="btn" id="vt-it">Speak Latin (Italian voice)</button> <button class="btn" id="vt-plain">Speak Latin (default voice)</button> <button class="btn" id="vt-en">Speak English test</button></p>
+  <pre id="vt-log" style="white-space:pre-wrap;font-size:13px;background:var(--soft);padding:10px;border-radius:8px;min-height:6em"></pre>`;
+  document.getElementById("main").innerHTML = h;
+  const log = m => { document.getElementById("vt-log").textContent += new Date().toLocaleTimeString() + "  " + m + "\n"; };
+  const go = (text, voice, lang) => {
+    if (!S) { log("No speech engine in this browser."); return; }
+    if (S.speaking || S.pending) S.cancel();
+    const u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = lang; u.rate = 0.85;
+    u.onstart = () => log("started"); u.onend = () => log("finished");
+    u.onerror = e => log("ERROR: " + (e.error || "unknown"));
+    renderVoiceTest.u = u; log(`speak: "${text}" · voice ${voice ? voice.name : "(default)"} · ${lang}`); S.speak(u);
+    setTimeout(() => log(`after 1.5 s: speaking=${S.speaking} pending=${S.pending} paused=${S.paused}`), 1500);
+  };
+  document.getElementById("vt-it").onclick = () => go(latinForTTS("Pater noster, qui es in caelis"), italianVoice(), pick ? pick.lang : "it-IT");
+  document.getElementById("vt-plain").onclick = () => go(latinForTTS("Pater noster, qui es in caelis"), null, "it-IT");
+  document.getElementById("vt-en").onclick = () => go("This is a test of the speaking voice.", null, "en-US");
+}
+
 function renderHelp() {
   document.getElementById("main").innerHTML = `<h2>How to use this course</h2>${md(`Each unit is **one lesson**, laid out as **five short daily sessions** (15–20 minutes each):
 
@@ -595,6 +619,7 @@ function route() {
   else if (p[0] === "review") { renderNav("review"); renderReview(); }
   else if (p[0] === "exam") { renderNav("exam"); renderExam(); }
   else if (p[0] === "help") { renderNav("help"); renderHelp(); }
+  else if (p[0] === "voicetest") { renderNav("help"); renderVoiceTest(); }
   else if (p[0] === "speak") { renderNav("speak"); renderSpeak(+p[1] || S.last || 1, p[2]); }
   else { renderNav("home"); renderHome(); }
   window.scrollTo(0, 0);

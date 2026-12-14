@@ -448,7 +448,7 @@ async function renderSpeak(n, key) {
     <div class="lede">Listen to a model, record yourself, and see your voice laid over it: stress, melody and timing.</div>
     <div class="toolbar">Unit <select id="spu">${U().map(x => `<option value="${x.unit}" ${x.unit === n ? "selected" : ""}>${x.unit}. ${esc((x.short || x.title).replace(/\*/g, ""))}</option>`).join("")}</select>
       <span class="small muted" id="spsum"></span></div>
-    <div class="card small">Use headphones if you can, so the model isn't picked up by your microphone. The first time you record, the browser will ask for microphone permission.</div>
+    <div class="card small">Use headphones if you can, so the model isn't picked up by your microphone. The first time you record, the browser will ask for microphone permission.${/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? " <b>On iPhone or iPad:</b> if the live voice is silent, flip the silent switch off (no orange showing) and turn the volume up: iOS mutes web voices in silent mode." : ""}</div>
     <details class="card small" id="capcard"><summary><b>Use your browser's natural Italian voice as the model</b> <span id="cap-voice" class="muted"></span></summary>
       <p>This records the browser's voice (the 🔊 voice) reading every line and word, so it becomes the model you compare against. Browsers only allow this through screen sharing:</p>
       <ol><li>Click a capture button. A "Choose what to share" window opens.</li>
