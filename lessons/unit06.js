@@ -125,6 +125,6 @@ exercises: [
 listen: [
   "The **Sanctus**: many English-speaking parishes sing it in Latin. Listen for ***pleni*** agreeing with ***caeli***.",
   "***Hosanna in excelsis***: *xc* before *e* = \"ksh\": ehk-SHEHL-sees.",
-  "In the Eucharistic Prayer (English): \"of the glorious ever-Virgin Mary\" translates *gloriosae semper Virginis Mariae*: feminine genitive adjectives."
+  "In the Eucharistic Prayer (English): \"of the glorious ever-Virgin Mary\" translates *gloriosae semper Virginis Mariae*: *gloriosae* is a feminine genitive adjective agreeing with *Virginis Mariae*."
 ]
 });

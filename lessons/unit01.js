@@ -115,7 +115,7 @@ spotlight: {
 exercises: [
   { q: "**Hard or soft?** For each **bold** letter, write *k / ch* or *g / j / ny*: (a) **c**rucis (b) cru**c**is (c) **G**loria (d) Re**g**ina (e) **C**hristus (f) **c**aelum (g) A**gn**us", a: "(a) k (b) ch (c) g (d) j (e) k (*ch* = k) (f) ch (g) ny" },
   { q: "**Respell** using the key: *Deus, Patris, Filii, Sancti, signum, Iesus*", a: "DEH-oos · PAH-trees · FEE-lee-ee · SAHNK-tee · SEE-nyoom · YEH-soos" },
-  { q: "**Syllables and stress.** Divide each word into syllables and capitalize the stressed one: (a) *Spíritus* (b) *nómine* (c) *Fílii* (d) *Trínitas* (e) *María* (f) *amen*", a: "(a) SPEE-ri-tus (b) NAW-mi-neh (c) FEE-li-i (d) TREE-ni-tas (e) ma-REE-a (f) AH-men" },
+  { q: "**Syllables and stress.** Divide each word into syllables and capitalize the stressed one: (a) *Spíritus* (b) *nómine* (c) *Fílii* (d) *Trínitas* (e) *María* (f) *amen*", a: "(a) SPEE-ree-toos (b) NAW-mee-neh (c) FEE-lee-ee (d) TREE-nee-tahs (e) mah-REE-ah (f) AH-mehn" },
   { q: "**The *ti* rule.** Respell: (a) *grátia* (b) *laetítia* (\"joy\") (c) *hóstia* (\"victim, host\") (d) *tentátio* (\"temptation\")", a: "(a) GRAH-tsee-ah (b) leh-TEE-tsee-ah (c) AW-stee-ah: no \"ts\", because the *ti* comes after *s* (d) tehn-TAH-tsee-aw" },
   { q: "**Matching.** Match *Deus, pater, filius, spiritus, sanctus, nomen, crux, signum* with: cross, name, God, holy, son, sign, father, spirit", a: "Deus = God · pater = father · filius = son · spiritus = spirit · sanctus = holy · nomen = name · crux = cross · signum = sign" },
   { q: "***h* and *i/j*.** Respell: (a) *hódie* (b) *Iesus* (c) *iustum* (\"just, right\") (d) *mihi* (\"to me\")", a: "(a) AW-dee-eh (b) YEH-soos (c) YOO-stoom (d) MEE-kee: one of the two words where *h* sounds as *k*" },

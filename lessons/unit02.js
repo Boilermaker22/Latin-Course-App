@@ -117,7 +117,7 @@ spotlight: {
   ],
   literal: "Lord, have mercy. Christ, have mercy. Lord, have mercy. · Hail Mary, with-grace full...",
   natural: "Lord, have mercy. Christ, have mercy. Lord, have mercy. · Hail Mary, full of grace...",
-  notes: `- **Why Greek?** The first Christians in Rome spoke Greek, and the Roman liturgy was celebrated in Greek until about the 3rd–4th century. When it moved to Latin, the Kyrie stayed in Greek. It is the one Greek prayer in the Roman Mass: a reminder that the Church is older than its Latin.
+  notes: `- **Why Greek?** The first Christians in Rome spoke Greek, and the Roman liturgy was in Greek until about the 3rd–4th century. The Kyrie itself, though, came into the Roman Mass later, around the 5th–6th century, from the litanies of the Greek-speaking East, and Rome kept it in its original language. It is the one Greek prayer in the Roman Mass: a reminder that the Church is older than its Latin.
 - **In the Mass:** in the OF, the Kyrie follows the Penitential Act. Each invocation is said by the priest or cantor and repeated by the people (sung settings may repeat them more). In the **EF** the Kyrie is **ninefold**: each line three times, alternating between priest and server.
 - **Theology:** *Kyrios* is the word the Greek Old Testament uses for God's own name. To call Jesus *Kyrie* is to confess that He is God (see Philippians 2:11). The prayer asks for mercy, the one thing we can't earn.
 - **Ave Maria, gratia plena:** the angel's greeting at the Annunciation (Luke 1:28). *Plena* (\"full\") is feminine because it describes Mary. Unit 3 reads the whole first half of the prayer.`

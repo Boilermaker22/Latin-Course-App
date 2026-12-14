@@ -35,7 +35,7 @@ vocab: [
   ["fructus, fructus, m.", "FROOK-toos", "fruit (4th decl.: recognize)", "fructose, fruit", "*benedictus **fructus** ventris tui*"],
   ["venter, ventris, m.", "VEHN-tehr", "womb, belly (3rd decl.: recognize)", "ventral, ventriloquist", "*fructus **ventris** tui*"]
 ],
-vocabNotes: "**Glossed for this unit:** *benedictus, -a, -um* = blessed (Unit 6) · *Dominus* = the Lord (Unit 4) · *tui* = of you, your · *nostrae* = our (Unit 11) · *caeli* = of heaven (Unit 5).\n\n**Verbs** are listed with their **principal parts** (*sum, esse, fui, futurus*). Just learn *sum* and *esse* for now; Unit 7 explains the rest.",
+vocabNotes: "**Glossed for this unit:** *benedictus, -a, -um* = blessed (Unit 6) · *Dominus* = the Lord (Unit 4) · *tui* = your (a form of *tuus*, Unit 11) · *nostrae* = our (Unit 11) · *caeli* = of heaven (Unit 5).\n\n**Verbs** are listed with their **principal parts** (*sum, esse, fui, futurus*). Just learn *sum* and *esse* for now; Unit 7 explains the rest.",
 grammar: `#### The full 1st declension
 Last week you learned two cases. Here are all five:
 
@@ -105,12 +105,12 @@ spotlight: {
     ["benedíctus", "blessed [is]", "masculine: describes *fructus*"],
     ["fructus", "the fruit", "nominative singular (4th declension)"],
     ["ventris", "of the womb", "genitive singular of *venter*"],
-    ["tui", "of you, your", "genitive of *tu*"],
+    ["tui", "your", "a form of the possessive *tuus* (Unit 11), agreeing with *ventris*: genitive singular"],
     ["Iesus", "Jesus", "nominative, in apposition to *fructus*: the fruit **is** Jesus"]
   ],
   literal: "Hail Mary, with-grace full, the Lord [is] with-you. Blessed [are] you among women, and blessed [is] the fruit of-the-womb of-you, Jesus.",
   natural: "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
-  notes: `- **Its sources:** the first line is the angel Gabriel's greeting (Clementine Vulgate, Luke 1:28: *Ave gratia plena: Dominus tecum: benedicta tu in mulieribus*). The second line is Elizabeth's greeting (Luke 1:42: *Benedicta tu inter mulieres, et benedictus fructus ventris tui*). The prayer reads *in mulieribus* where Luke 1:42 has *inter mulieres*; both mean "among women". The names *Maria* and *Iesus* were added in the Middle Ages, and the second half (Unit 10) took its standard form in the 16th century.
+  notes: `- **Its sources:** the first line is the angel Gabriel's greeting (Clementine Vulgate, Luke 1:28: *Ave gratia plena: Dominus tecum: benedicta tu in mulieribus*). *Benedicta tu in mulieribus* closes the angel's words; Elizabeth then adds *et benedictus fructus ventris tui* (Luke 1:42, where she says *inter mulieres*, also "among women"). The names *Maria* and *Iesus* were added in the Middle Ages, and the second half (Unit 10) took its standard form in the 16th century.
 - **\"Blessed among women\"** is a Hebrew way of saying "**most** blessed of all women". You'll study this idiom in Level 2.
 - **Theology:** *gratia plena* is why the Church sees in Mary one who was filled with grace from the first moment of her existence: the Immaculate Conception. The ablative case tells you what she is full **of**.
 - **At Mass:** you'll hear it in Latin in Marian motets and hymns, and in the Offertory antiphon of the 4th Sunday of Advent (*Ave Maria, gratia plena...*).`

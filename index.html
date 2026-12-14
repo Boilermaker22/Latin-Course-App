@@ -207,7 +207,8 @@ function vocabTable(u) {
     u.vocab.map((v, i) => `<tr><td>${i + 1}</td><td><strong>${inline(v[0])}</strong> ${spk(headword(v[0]))}</td><td>${inline(v[1])}</td><td>${inline(v[2])}</td><td>${inline(v[3])}</td><td>${inline(v[4])}</td></tr>`).join("") +
     `</tbody></table></div>`;
 }
-function cardsText(u) { return u.vocab.map(v => `${v[0].replace(/\*/g, "")} ; ${v[2].replace(/\*/g, "")}`).join("\n"); }
+const cardLine = (lat, eng) => `${lat.replace(/\*/g, "").replace(/;/g, ",")} ; ${eng.replace(/\*/g, "").replace(/;/g, ",")}`;
+function cardsText(u) { return u.vocab.map(v => cardLine(v[0], v[2])).join("\n"); }
 function sectionDay(u, d) {
   let h = "";
   if (d === 1 || d === 0) {
@@ -221,7 +222,7 @@ function sectionDay(u, d) {
   if (d === 3 || d === 0) {
     const s = u.spotlight;
     h += `<h3>Liturgical text spotlight: ${inline(s.title)}</h3><p class="muted small">${inline(s.source)}</p>
-      <div class="latin">${md(s.latin)} <div style="text-align:right">${spk(s.latin.replace(/\*\*|\*|[VR]\.\s|—/g, " "))}</div></div>
+      <div class="latin">${md(s.latin)} <div style="text-align:right">${spk(s.latin.replace(/\[[^\]]*\]/g, " ").replace(/(^|\n)\*[^*\n]+\*/g, "$1").replace(/\*\*|\*|[VR]\.\s|—|·/g, " "))}</div></div>
       ${s.sayIt ? `<p><strong>Say it:</strong> <i>${inline(s.sayIt)}</i></p>` : ""}
       <h4>Interlinear gloss</h4>
       <div class="tw"><table><thead><tr><th>Latin</th><th>Gloss</th><th>Grammar note</th></tr></thead><tbody>${s.gloss.map(g => `<tr><td><strong>${inline(g[0])}</strong></td><td>${inline(g[1])}</td><td>${inline(g[2])}</td></tr>`).join("")}</tbody></table></div>
@@ -290,7 +291,16 @@ function renderHome() {
 }
 function download(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); a.download = name; a.click(); }
 function exportProgress() { download("latin-progress-backup.json", JSON.stringify(S, null, 1)); }
-function importProgress(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const o = JSON.parse(t); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, o); save(); route(); alert("Progress imported."); }).catch(() => alert("That file could not be read.")); }
+function importProgress(inp) {
+  const f = inp.files[0]; if (!f) return;
+  f.text().then(t => {
+    let o; try { o = JSON.parse(t); } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || Array.isArray(o)) { alert("That file is not a progress backup from this app."); return; }
+    Object.keys(S).forEach(k => delete S[k]); Object.assign(S, o);
+    ["days", "ex", "ans", "cards", "opened"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+    save(); route(); alert("Progress imported.");
+  }).catch(() => alert("That file could not be read."));
+}
 function resetProgress() { if (confirm("Erase all progress, answers and flashcard history? This cannot be undone.")) { localStorage.removeItem(KEY); location.reload(); } }
 
 /* ---------- flashcards (Leitner) ---------- */
@@ -316,12 +326,12 @@ function renderCards() {
   const sync = () => { FC.a = +fa.value; FC.b = +fb.value; FC.dir = fdir.value; FC.mode = fmode.value; if (FC.b < FC.a) FC.b = FC.a; };
   const fa = document.getElementById("fa"), fb = document.getElementById("fb"), fdir = document.getElementById("fdir"), fmode = document.getElementById("fmode");
   document.getElementById("fstart").onclick = () => { sync(); startCards(); };
-  document.getElementById("fexp").onclick = () => { sync(); download(`latin-units-${FC.a}-${FC.b}-anki.txt`, allCards(FC.a, FC.b).map(c => `${c.lat.replace(/\*/g, "")} ; ${c.eng.replace(/\*/g, "")}`).join("\n")); };
+  document.getElementById("fexp").onclick = () => { sync(); download(`latin-units-${FC.a}-${FC.b}-anki.txt`, allCards(FC.a, FC.b).map(c => cardLine(c.lat, c.eng)).join("\n")); };
   startCards();
 }
 function startCards() {
   const list = FC.mode === "due" ? dueCards(FC.a, FC.b) : allCards(FC.a, FC.b);
-  FC.queue = list.sort(() => Math.random() - 0.5); FC.total = FC.queue.length; FC.right = 0; nextCard();
+  FC.queue = list.sort(() => Math.random() - 0.5); FC.total = FC.queue.length; FC.right = 0; FC.seen = {}; nextCard();
 }
 function nextCard() { FC.cur = FC.queue.shift() || null; FC.flipped = false; drawCard(); }
 function drawCard() {
@@ -338,7 +348,9 @@ function drawCard() {
 }
 function grade(ok) {
   const c = FC.cur; const st = S.cards[c.id] || { box: 0, due: 0 };
-  if (ok) { st.box = Math.min(st.box + 1, INTERVAL.length - 1); st.due = Date.now() + INTERVAL[st.box] * 864e5 - 36e5; FC.right++; }
+  FC.seen = FC.seen || {};
+  const first = !FC.seen[c.id]; FC.seen[c.id] = true;
+  if (ok) { st.box = Math.min(st.box + 1, INTERVAL.length - 1); st.due = Date.now() + INTERVAL[st.box] * 864e5 - 36e5; if (first) FC.right++; }
   else { st.box = 0; st.due = Date.now(); FC.queue.splice(Math.min(3, FC.queue.length), 0, c); }
   S.cards[c.id] = st; save(); nextCard();
 }
@@ -353,12 +365,16 @@ function renderReview() {
   const weak = Object.keys(S.ex).filter(k => S.ex[k] === "wrong");
   let h = `<h2>Quiz me</h2><div class="lede">Every exercise you marked "missed" comes back here until you get it right. Below that is a random mixed quiz from the units you've started.</div><h3>Weak spots (${weak.length})</h3>`;
   if (!weak.length) h += `<p class="muted">Nothing to retry. Either you're doing very well or you haven't marked any answers yet.</p>`;
-  weak.forEach((id, i) => { const [un, n] = id.split("-").map(Number); const u = unitBy(un); const e = u && u.exercises[n - 1]; if (e) h += exCard(id, n, e.q, e.a, { label: `Unit ${un}: ${u.short || u.title}` }); });
+  weak.forEach(id => {
+    const [a, b] = id.split("-"); const n = +b;
+    if (a[0] === "X") { const sec = COURSE.exam && COURSE.exam.sections[+a.slice(1)]; const it = sec && sec.items[n - 1]; if (it) h += exCard(id, n, it.q, it.a, { label: `Level 1 exam: ${sec.name}` }); return; }
+    const u = unitBy(+a); const e = u && u.exercises[n - 1]; if (e) h += exCard(id, n, e.q, e.a, { label: `Unit ${u.unit}: ${u.short || u.title}` });
+  });
   const started = U().filter(u => unitStarted(u.unit));
   h += `<h3>Mixed quiz</h3>`;
   if (!started.length) h += `<p class="muted">Start a unit first.</p>`;
   else {
-    const pool = []; started.forEach(u => u.exercises.forEach((e, i) => pool.push([u, i, e])));
+    const pool = []; started.forEach(u => u.exercises.forEach((e, i) => { if (S.ex[`${u.unit}-${i + 1}`] !== "wrong") pool.push([u, i, e]); }));
     pool.sort(() => Math.random() - .5).slice(0, 8).forEach(([u, i, e]) => h += exCard(`${u.unit}-${i + 1}`, i + 1, e.q, e.a, { label: `Unit ${u.unit}: ${u.short || u.title}` }));
     h += `<p><button class="btn" onclick="renderReview()">New mixed quiz</button></p>`;
   }
@@ -426,7 +442,12 @@ document.addEventListener("click", e => {
   if (t.dataset.mark) {
     const id = t.dataset.mark; S.ex[id] = S.ex[id] === t.dataset.v ? undefined : t.dataset.v; if (!S.ex[id]) delete S.ex[id]; save();
     t.parentNode.querySelectorAll("[data-mark]").forEach(b => b.classList.toggle("sel", S.ex[id] === b.dataset.v));
-    if (location.hash.startsWith("#exam")) renderExam();
+    if (location.hash.startsWith("#exam")) {
+      const open = [...document.querySelectorAll(".ans:not(.hidden)")].map(x => x.id); const y = window.scrollY;
+      renderExam();
+      open.forEach(i => { const el = document.getElementById(i); if (el) { el.classList.remove("hidden"); const btn = document.querySelector(`[data-show="${i.slice(4)}"]`); if (btn) btn.textContent = "Hide answer"; } });
+      window.scrollTo(0, y);
+    }
   }
   if (t.dataset.go) location.hash = t.dataset.go;
   if (t.dataset.copy) { navigator.clipboard.writeText(cardsText(unitBy(+t.dataset.copy))).then(() => t.textContent = "Copied ✓"); }

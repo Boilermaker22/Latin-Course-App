@@ -24,7 +24,7 @@ vocab: [
   ["vester, vestra, vestrum", "VEH-stehr", "your (belonging to several)", "", "*Non turbetur cor vestrum* (John 14:27)"],
   ["mecum, nobiscum", "MEH-koom, naw-BEE-skoom", "with me, with us", "", "*Mane nobiscum* (Luke 24:29)"],
   ["familia, familiae, f.", "fah-MEE-lee-ah", "household, family", "family", "*Familiam tuam, quaesumus, Domine...* (Collects)"],
-  ["filia, filiae, f.", "FEE-lee-ah", "daughter", "filial", "*Exsulta, filia Sion* (Zechariah 9:9)"],
+  ["filia, filiae, f.", "FEE-lee-ah", "daughter", "filial", "*Exsulta satis, filia Sion* (Zechariah 9:9)"],
   ["patria, patriae, f.", "PAH-tree-ah", "homeland, fatherland", "patriot", "*nobis donet in patria* (O Salutaris)"],
   ["sanctifico, sanctificare, sanctificavi, sanctificatum", "sahnk-TEE-fee-kaw", "make holy, hallow", "sanctify", "*sanctificetur nomen tuum*"],
   ["qui (relative pronoun)", "KWEE", "who (recognize: Level 2)", "", "*Pater noster, qui es in caelis*"],
@@ -77,7 +77,7 @@ Possessives usually come **after** their noun in prayers: *Pater noster, regnum 
 When you address someone, the possessive is vocative too: *Pater **noster*** (unchanged); ***Domine** Deus **meus***; *Amic**i** me**i**!*.
 
 #### Quick examples
-> *Te **Deum** laudamus.* = **You**, O God, we praise. (*Te* acc.; the opening of the *Te Deum*)
+> *Te Deum laudamus.* = **You** [as] God we praise. (*Te* and *Deum* are both accusative; the opening of the *Te Deum*)
 > *Fiat **mihi** secundum verbum **tuum**.* = Let it be done **to me** according to **your** word. (Luke 1:38)
 > *Gloria **tibi**, Domine.* = Glory **to you**, O Lord.`,
 spotlight: {
@@ -103,7 +103,7 @@ spotlight: {
   natural: "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven.",
   notes: `- **Source:** the prayer Jesus taught (Matthew 6:9–10, Clementine Vulgate: *Pater noster, qui es in caelis: sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo, et in terra.*). Note the Latin order: *sicut in caelo et in terra* = "as in heaven, so on earth". English reverses it.
 - **Its shape:** the first three petitions are about **God** (*tuum, tuum, tua*: \"your\" three times); the last four (Unit 12) are about **us** (*nostrum, nobis, nostra, nos*). The possessives map the whole prayer.
-- **In the Mass:** the priest introduces it with *Praeceptis salutaribus moniti, et divina institutione formati, audemus dicere* (\"At the Savior's command and formed by divine teaching, we dare to say\"). In the OF all pray or sing it together. In the **EF** the priest sings or says it alone, and the people (or server) answer only the last line, *Sed libera nos a malo*.
+- **In the Mass:** the priest introduces it with *Praeceptis salutaribus moniti, et divina institutione formati, audemus dicere* (\"At the Savior's command and formed by divine teaching, we dare to say\"). In the OF all pray or sing it together. In the **EF** the priest normally sings or says it alone, and the people (or server) answer only the last line, *Sed libera nos a malo*. (Since 1958, the people may say it with the priest at a dialogue Low Mass.)
 - **Theology:** we say ***noster***, not *meus*, even when praying alone. We pray as members of one family (*familia Dei*), children of one Father (Catechism 2786–2793).`
 },
 exercises: [

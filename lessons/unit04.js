@@ -66,7 +66,7 @@ The plural continues just as for *Dominus*: *pueri, puerorum, pueris, pueros, pu
 #### The vocative: speaking to someone
 The **vocative** is the case for **addressing** someone directly ("**O Lord**, have mercy"). In almost every noun it is the **same as the nominative**: *Maria!* *Regina!* *Puer!*
 
-There are three exceptions, all in the 2nd declension:
+Only two patterns change, both in the 2nd declension. Note that *Deus* does **not** change:
 
 | Nominative | Vocative | Where you hear it |
 |---|---|---|

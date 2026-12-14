@@ -75,7 +75,7 @@ A **preposition** is a small word that sits *before* a noun to show position, di
 | | **pro** for, on behalf of |
 | | **sine** without |
 
-*a* and *e* are used before consonants, *ab* and *ex* before vowels or *h* (*a malo*, *ab initio*). This is like English *a / an*.
+*ab* and *ex* are used before vowels or *h*; *a* and *e* only before consonants (*a malo*, *ab initio*). This is like English *a / an*. But *ex* is also common before consonants: *ex Maria Virgine*.
 
 #### *In* has two meanings
 - **in + ablative** = where something **is**: *in templ**o*** = **in** the temple.
@@ -114,7 +114,7 @@ spotlight: {
 | *Spirit**us** Sanct**i*** | *Spirit**ui** Sanct**o*** |
 
 - **What it is:** the \"lesser doxology\" (a *doxology* is a hymn of glory). It ends every psalm in the Liturgy of the Hours and every decade of the Rosary.
-- **History:** in the 4th century, the Arian heretics, who denied that the Son is fully God, preferred \"Glory to the Father *through* the Son *in* the Spirit.\" The Church's form, with three equal datives joined by *et*, gives **equal** glory to all three Persons. St. Basil defended this in *On the Holy Spirit*.
+- **History:** in the 4th century, the Arians denied that the Son is fully God, and doxologies became a test of faith. St. Basil, in *On the Holy Spirit*, defended giving glory to the Father **with** the Son, together **with** the Holy Spirit. The Western form, with three parallel datives joined by *et*, gives **equal** glory to all three Persons.
 - **At Mass:** in the **EF** the priest says the *Gloria Patri* after Psalm 42 at the foot of the altar, in the Introit, and at the *Lavabo*. It is omitted in Passiontide and at Requiem Masses. In the OF you'll hear it in the Introit when the choir sings the full Gregorian Introit.`
 },
 exercises: [
@@ -136,7 +136,7 @@ exercises: [
 ],
 listen: [
   "***Verbum Domini*** after each reading (in English, \"The word of the Lord\"): neuter nominative + genitive.",
-  "***Per Christum Dominum nostrum*** at the end of the Collect (\"Through our Lord Jesus Christ...\"): *per* + accusative.",
+  "***Per Christum Dominum nostrum*** (\"Through Christ our Lord\") at the end of the Prayer over the Offerings and the Prayer after Communion: *per* + accusative. (The Collect has the longer ending, *Per Dominum nostrum Iesum Christum...*)",
   "The ***Gloria Patri*** in the Rosary or a sung Introit: listen for the three datives *Patri, Filio, Spiritui*."
 ]
 });

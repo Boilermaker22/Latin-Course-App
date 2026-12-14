@@ -63,7 +63,7 @@ sections: [
     { q: "*Per Christum ad Patrem in Spiritu Sancto oramus.* (*Patrem* = Father, acc.; *Spiritu* = Spirit, abl.)", a: "We pray to the Father through Christ in the Holy Spirit." },
     { q: "*Magister bonus pueros in templo docebat.*", a: "The good teacher was teaching the boys in the temple." },
     { q: "*Regnum tuum, Domine, regnum omnium saeculorum est.* (*omnium* = of all)", a: "Your kingdom, O Lord, is the kingdom of all ages." },
-    { q: "**English → Latin:** The Church praises Mary, the Mother of God.", a: "*Ecclesia Mariam, Matrem Dei, laudat.* (*Matrem* acc. of *mater*; accept *Mater* with a note that it should be accusative.)" },
+    { q: "**English → Latin:** The Church praises Mary, the Mother of God. (*Matrem* = Mother, accusative)", a: "*Ecclesia Mariam, Matrem Dei, laudat.*" },
     { q: "**English → Latin:** We were singing in the church with the angels.", a: "*In ecclesia cum angelis cantabamus.*" },
     { q: "**English → Latin:** O Lord, save your people and give us peace.", a: "*Domine, salva populum tuum et da (dona) nobis pacem.*" },
     { q: "**English → Latin:** The disciples will see the glory of God.", a: "*Discipuli gloriam Dei videbunt.*" },

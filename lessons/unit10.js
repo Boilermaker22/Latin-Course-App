@@ -15,7 +15,7 @@ warmup: [
   { q: "Give the vocative of *Dominus*, *Christus*, *filius*, *Maria*.", a: "*Domine, Christe, fili, Maria*." },
   { q: "Translate *Mortem tuam annuntiamus, Domine*.", a: "\"We proclaim your death, O Lord.\"" }
 ],
-vocabIntro: "Two new 3rd declension nouns (*pax*, *peccator*, *mater*) are given for **recognition**. Learn the meaning; the endings come in Level 2.",
+vocabIntro: "Three new 3rd declension nouns (*pax*, *peccator*, *mater*) are given for **recognition**. Learn the meaning; the endings come in Level 2.",
 vocab: [
   ["misericordia, misericordiae, f.", "mee-seh-ree-KAWR-dee-ah", "mercy", "(cf. *misery*, *cordial*)", "*Salve Regina, Mater misericordiae*"],
   ["pax, pacis, f.", "PAHKS", "peace (3rd decl.: recognize)", "pacify, pacifist", "*dona nobis pacem*; *Pax Domini sit semper vobiscum*"],
@@ -50,7 +50,7 @@ Take the **infinitive** and drop the *-re*. That's the singular. Add **-te** for
 | doc**ere** | **doce!** teach! | **docete!** teach! |
 | *esse* (sum) | **es!** be! | **este!** be! |
 
-> **Look-alikes!** *dona* (\"give!\") vs. *dona* (\"gifts\", neuter plural of *donum*). *ora* (\"pray!\") vs. *ora* (\"shores\"). *Laudate* (\"praise!\") vs. *laudatis* (\"you praise\"). Context and the missing subject tell you which.
+> **Look-alikes!** *dona* (\"give!\") vs. *dona* (\"gifts\", neuter plural of *donum*). *ora* (\"pray!\") vs. *ora* (\"shore\"). *Laudate* (\"praise!\") vs. *laudatis* (\"you praise\"). Context and the missing subject tell you which.
 
 #### Other imperatives you'll meet in prayers (glossed)
 | Imperative | Meaning | Where |
@@ -66,7 +66,7 @@ Take the **infinitive** and drop the *-re*. That's the singular. Add **-te** for
 
 #### Negative commands: *noli*, *nolite*
 Latin doesn't say "not praise!". It says "**be unwilling** to...": ***noli*** (to one) or ***nolite*** (to several) + **infinitive**.
-> ***Nolite timere.*** = Do not be afraid. (the angels at Bethlehem, Luke 2:10)
+> ***Nolite timere.*** = Do not be afraid. (the angel to the shepherds, Luke 2:10)
 > ***Noli me tangere.*** = Do not touch me / Do not cling to me. (John 20:17)
 
 #### The vocative, reviewed: who you are talking to

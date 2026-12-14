@@ -30,7 +30,7 @@ vocab: [
   ["sed", "SEHD", "but", "", "*sed libera nos*; *sed tantum dic verbo*"],
   ["quia", "KWEE-ah", "because, for", "", "*Quia tuum est regnum*"],
   ["potestas, potestatis, f.", "paw-TEH-stahs", "power (3rd decl.: recognize)", "potent, potential", "*et potestas, et gloria*"],
-  ["cibus, cibi, m.", "CHEE-boos", "food", "", "*Caro mea vere est cibus* (John 6:56)"],
+  ["cibus, cibi, m.", "CHEE-boos", "food", "", "*Caro enim mea vere est cibus* (John 6:56)"],
   ["vinum, vini, n.", "VEE-noom", "wine", "wine, vine", "*accepimus vinum* (OF Offertory)"],
   ["calix, calicis, m.", "KAH-leeks", "cup, chalice (3rd decl.: recognize)", "chalice", "*Hic est enim calix Sanguinis mei*"]
 ],
@@ -109,7 +109,7 @@ spotlight: {
   ],
   literal: "Bread our daily give to-us today; and forgive to-us debts our, as also we forgive to-debtors our; and not us may-you-lead into temptation; but deliver us from evil.",
   natural: "Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.",
-  notes: `- **Two Gospels, one prayer.** Matthew's Vulgate has *panem nostrum **supersubstantialem*** (\"super-substantial bread\", read by the Fathers as the Eucharist) (Matthew 6:11), while Luke's has ***quotidianum*** (Luke 11:3). The liturgy prays with Luke's word. *Debita* (\"debts\") is Matthew's: sins are pictured as debts we cannot pay.
+  notes: `- **Two Gospels, one prayer.** Matthew's Vulgate has *panem nostrum **supersubstantialem*** (\"super-substantial bread\", read by the Fathers as the Eucharist) (Matthew 6:11), while Luke's has ***quotidianum*** (Luke 11:3). The liturgy prays Matthew's version but keeps ***cotidianum***, the word of the older Latin translations before St. Jerome, which is also Luke's word. *Debita* (\"debts\") is Matthew's: sins are pictured as debts we cannot pay.
 - **\"From evil\" or \"from the Evil One\"?** *Malo* could be neuter (*malum*, evil) or masculine (*malus*, the evil one): Latin can't tell them apart here. The Catechism (2851) reads it as a person: Satan, the Evil One.
 - **At Mass (OF):** there is **no *Amen***. The priest continues with the prayer *Libera nos, quaesumus, Domine, ab omnibus malis...*, and the people answer with the doxology: ***Quia tuum est regnum, et potestas, et gloria in saecula.*** (\"For the kingdom, the power and the glory are yours now and for ever.\")
 - **EF:** the priest says or sings the prayer alone up to *et ne nos inducas in tentationem*. The server or people answer ***Sed libera nos a malo***, and the priest says *Amen* quietly.`
@@ -128,7 +128,7 @@ exercises: [
   { q: "**English → Latin:** We forgive our debtors, and the Lord forgives us. (*dimittit* = he forgives)", a: "*Debitoribus nostris dimittimus, et Dominus nobis dimittit.*" },
   { q: "**Fill in from memory:** *______ nostrum cotidiánum da nobis ______; et dimítte nobis ______ nostra, sicut et nos dimíttimus ______ nostris; et ne nos indúcas in ______; sed ______ nos a malo.*", a: "*Panem · hódie · débita · debitóribus · tentatiónem · líbera*" },
   { q: "**Parse:** (a) *panem* (b) *da* (c) *debita* (d) *debitoribus* (e) *libera* (f) *malo*", a: "(a) acc. sg. of *panis* (b) imperative sg. of *do* (c) neut. acc. pl. of *debitum* (d) dat. pl. of *debitor* (e) imperative sg. of *libero* (f) abl. sg. after *a*: \"evil\" or \"the evil one\"" },
-  { q: "Why does the Mass say *cotidianum* when Matthew's Vulgate says *supersubstantialem*?", a: "The liturgy follows Luke 11:3 (*quotidianum*, \"daily\"). Matthew 6:11 in the Vulgate has *supersubstantialem*, which the Fathers linked to the Eucharist." },
+  { q: "Why does the Mass say *cotidianum* when Matthew's Vulgate says *supersubstantialem*?", a: "The liturgy keeps *cotidianum* (\"daily\") from the older Latin translations of Matthew, before St. Jerome changed it to *supersubstantialem* (which the Fathers linked to the Eucharist). Luke 11:3 also has *quotidianum*." },
   { q: "**Translate the whole Pater Noster** into natural English, from *Pater noster* to *a malo*.", a: "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses (debts), as we forgive those who trespass against us (our debtors); and lead us not into temptation, but deliver us from evil." }
 ],
 listen: [
