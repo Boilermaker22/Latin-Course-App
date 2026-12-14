@@ -68,6 +68,9 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 pre.cards{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px;max-height:300px;overflow:auto}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .menu-toggle{display:none}
+.lvls{display:flex;gap:6px;margin:8px 0 4px}
+.lv{flex:1;font:inherit;font-size:13px;padding:4px 0;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.lv.on{background:var(--accent);border-color:var(--accent);color:#fff;cursor:default}
 .spitem{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-bottom:1px solid var(--line)}
 .spitem.on{background:var(--soft);border-radius:8px}
 .spitem a{text-decoration:none;color:var(--ink);font-style:italic}
@@ -93,14 +96,21 @@ details summary{cursor:pointer;margin:6px 0}
 <div class="app">
 <nav id="nav">
   <h1>Lingua Ecclesiae</h1>
-  <div class="sub">Level 1 · <i>Tirocinium</i></div>
+  <div class="sub" id="levelsub"></div>
+  <div class="lvls" id="lvls"></div>
   <button class="btn menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰ Menu</button>
   <div class="list" id="navlist"></div>
 </nav>
 <main id="main"></main>
 </div>
 
-<script>window.COURSE = { units: [], exam: null };</script>
+<script>
+window.LEVELS = {
+  1: { units: [], exam: null, meta: { n: 1, name: "Tirocinium", gloss: "apprenticeship" } },
+  2: { units: [], exam: null, meta: { n: 2, name: "Profectus", gloss: "progress" } }
+};
+window.COURSE = LEVELS[1];
+</script>
 <script src="lessons/unit01.js"></script>
 <script src="lessons/unit02.js"></script>
 <script src="lessons/unit03.js"></script>
@@ -115,11 +125,41 @@ details summary{cursor:pointer;margin:6px 0}
 <script src="lessons/unit12.js"></script>
 <script src="lessons/unit13.js"></script>
 <script src="lessons/exam.js"></script>
+<script>COURSE = LEVELS[2];</script>
+<script src="lessons/level2/unit01.js"></script>
+<script src="lessons/level2/unit02.js"></script>
+<script src="lessons/level2/unit03.js"></script>
+<script src="lessons/level2/unit04.js"></script>
+<script src="lessons/level2/unit05.js"></script>
+<script src="lessons/level2/unit06.js"></script>
+<script src="lessons/level2/unit07.js"></script>
+<script src="lessons/level2/unit08.js"></script>
+<script src="lessons/level2/unit09.js"></script>
+<script src="lessons/level2/unit10.js"></script>
+<script src="lessons/level2/unit11.js"></script>
+<script src="lessons/level2/unit12.js"></script>
+<script src="lessons/level2/unit13.js"></script>
+<script src="lessons/level2/unit14.js"></script>
+<script src="lessons/level2/unit15.js"></script>
+<script src="lessons/level2/unit16.js"></script>
+<script src="lessons/level2/unit17.js"></script>
+<script src="lessons/level2/unit18.js"></script>
+<script src="lessons/level2/exam.js"></script>
+<script>
+// Pick the level being studied (chosen in the menu); each level keeps its own progress.
+Object.keys(LEVELS).forEach(k => LEVELS[k].units.forEach(u => u.level = +k));
+var LVL = +localStorage.getItem("latinCourse.currentLevel") || 1;
+if (!LEVELS[LVL] || !LEVELS[LVL].units.length) LVL = 1;
+COURSE = LEVELS[LVL];
+</script>
 <script src="speech.js"></script>
 <script src="practice.js"></script>
 <script>
 "use strict";
-const KEY = "latinCourse.level1.v1";
+const KEY = `latinCourse.level${LVL}.v1`;
+const META = COURSE.meta;
+document.title = `Ecclesiastical Latin · Level ${LVL} (${META.name})`;
+function setLevel(n) { localStorage.setItem("latinCourse.currentLevel", n); location.hash = "#home"; location.reload(); }
 const S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 S.days = S.days || {}; S.ex = S.ex || {}; S.ans = S.ans || {}; S.cards = S.cards || {};
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -162,16 +202,24 @@ function md(src) {
 
 /* ---------- speech (Italian voice ≈ Ecclesiastical pronunciation) ---------- */
 let voices = [];
-function loadVoices() { voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
+function loadVoices() {
+  voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const el = document.getElementById("cap-voice"), v = italianVoice(); if (el && v) el.textContent = "· " + v.name;
+}
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function speak(t) {
   if (!window.speechSynthesis) { alert("Speech is not available in this browser."); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(latinForTTS(String(t).replace(/[*_]/g, "")));
-  const v = voices.find(v => /^it/i.test(v.lang));
+  const v = italianVoice();
   if (!v && !speak.warned) { speak.warned = true; alert("No Italian voice is available in this browser, so the Latin may be read with an English accent. In Edge or Chrome, connect to the internet, or add the Italian voice in Windows Settings → Time & language → Speech."); }
-  if (v) u.voice = v; u.lang = v ? v.lang : "it-IT"; u.rate = 0.8;
+  if (v) u.voice = v; u.lang = v ? v.lang : "it-IT"; u.rate = 0.85;
   speechSynthesis.speak(u);
+}
+// Prefer the natural-sounding online voices (Edge: "... Online (Natural)", Chrome: "Google italiano").
+function italianVoice() {
+  const it = voices.filter(v => /^it/i.test(v.lang));
+  return it.find(v => /natural/i.test(v.name)) || it.find(v => /online|google/i.test(v.name)) || it[0] || null;
 }
 const headword = s => s.split(/[,(]/)[0].replace(/\s*\/.*$/, "").trim();
 const spk = t => `<button class="spk" title="Hear it (Italian voice, approximate)" data-say="${esc(t)}">🔊</button>`;
@@ -181,6 +229,9 @@ function unitDone(n) { const d = S.days["u" + n] || []; return [1, 2, 3, 4, 5].e
 function unitDays(n) { const d = S.days["u" + n] || []; return [1, 2, 3, 4, 5].filter(k => d[k]).length; }
 function unitStarted(n) { return !!((S.opened || {})[n]) || unitDays(n) > 0; }
 function renderNav(active) {
+  document.getElementById("levelsub").innerHTML = `Level ${LVL} · <i>${META.name}</i>`;
+  document.getElementById("lvls").innerHTML = Object.keys(LEVELS).filter(k => LEVELS[k].units.length).map(k =>
+    `<button class="lv ${+k === LVL ? "on" : ""}" ${+k === LVL ? "disabled" : `onclick="setLevel(${k})"`} title="Level ${k}: ${LEVELS[k].meta.name}">Level ${k}</button>`).join("");
   let h = `<a class="item ${active === "home" ? "on" : ""}" href="#home"><span class="n">⌂</span>Dashboard</a>`;
   h += `<a class="item ${active === "cards" ? "on" : ""}" href="#cards"><span class="n">❏</span>Flashcards</a>`;
   h += `<a class="item ${active === "review" ? "on" : ""}" href="#review"><span class="n">↺</span>Quiz me / weak spots</a>`;
@@ -191,7 +242,7 @@ function renderNav(active) {
     h += `<a class="item ${active === "u" + u.unit ? "on" : ""}" href="#unit/${u.unit}"><span class="n">${u.unit}</span><span>${inline(esc(u.short || u.title))}</span><span class="ck">${unitDone(u.unit) ? "✓" : dn ? dn + "/5" : ""}</span></a>`;
   }
   h += `<div class="grp">Assessment</div>`;
-  h += `<a class="item ${active === "exam" ? "on" : ""}" href="#exam"><span class="n">✠</span>Level 1 exam</a>`;
+  h += `<a class="item ${active === "exam" ? "on" : ""}" href="#exam"><span class="n">✠</span>Level ${LVL} exam</a>`;
   h += `<a class="item ${active === "help" ? "on" : ""}" href="#help"><span class="n">?</span>How to use / commands</a>`;
   document.getElementById("navlist").innerHTML = h;
 }
@@ -219,7 +270,7 @@ const DAYS = [
 ];
 function vocabTable(u) {
   return `<div class="tw"><table><thead><tr><th>#</th><th>Latin (dictionary form)</th><th>Say it</th><th>Meaning</th><th>Derivative</th><th>Where you meet it</th></tr></thead><tbody>` +
-    u.vocab.map((v, i) => `<tr><td>${i + 1}</td><td><strong>${inline(v[0])}</strong> ${spk(headword(v[0]))}<a class="spk" style="text-decoration:none" title="Record yourself and compare" href="#speak/${u.unit}/u${u.unit}-w${i + 1}">🎙</a></td><td>${inline(v[1])}</td><td>${inline(v[2])}</td><td>${inline(v[3])}</td><td>${inline(v[4])}</td></tr>`).join("") +
+    u.vocab.map((v, i) => `<tr><td>${i + 1}</td><td><strong>${inline(v[0])}</strong> ${spk(headword(v[0]))}<a class="spk" style="text-decoration:none" title="Record yourself and compare" href="#speak/${u.unit}/${keyPrefix(u)}-w${i + 1}">🎙</a></td><td>${inline(v[1])}</td><td>${inline(v[2])}</td><td>${inline(v[3])}</td><td>${inline(v[4])}</td></tr>`).join("") +
     `</tbody></table></div>`;
 }
 const cardLine = (lat, eng) => `${lat.replace(/\*/g, "").replace(/;/g, ",")} ; ${eng.replace(/\*/g, "").replace(/;/g, ",")}`;
@@ -239,7 +290,7 @@ function sectionDay(u, d) {
     h += `<h3>Liturgical text spotlight: ${inline(s.title)}</h3><p class="muted small">${inline(s.source)}</p>
       <div class="latin">${md(s.latin)} <div style="text-align:right">${spk(s.latin.replace(/\[[^\]]*\]/g, " ").replace(/(^|\n)\*[^*\n]+\*/g, "$1").replace(/\*\*|\*|[VR]\.\s|—|·/g, " "))}</div></div>
       ${s.sayIt ? `<p><strong>Say it:</strong> <i>${inline(s.sayIt)}</i></p>` : ""}
-      <p><a class="btn" style="text-decoration:none" href="#speak/${u.unit}/u${u.unit}-p1">🎙 Practice these lines aloud and compare</a></p>
+      <p><a class="btn" style="text-decoration:none" href="#speak/${u.unit}/${keyPrefix(u)}-p1">🎙 Practice these lines aloud and compare</a></p>
       <h4>Interlinear gloss</h4>
       <div class="tw"><table><thead><tr><th>Latin</th><th>Gloss</th><th>Grammar note</th></tr></thead><tbody>${s.gloss.map(g => `<tr><td><strong>${inline(g[0])}</strong></td><td>${inline(g[1])}</td><td>${inline(g[2])}</td></tr>`).join("")}</tbody></table></div>
       <p><strong>Literal:</strong> ${inline(s.literal)}</p><p><strong>Natural:</strong> ${inline(s.natural)}</p>
@@ -261,14 +312,14 @@ function sectionDay(u, d) {
     const on = (S.days["u" + u.unit] || [])[d];
     h += `<label class="daydone"><input type="checkbox" data-day="${u.unit}-${d}" ${on ? "checked" : ""}> I finished <strong>Day ${d}</strong> of Unit ${u.unit}</label>`;
     if (d < 5) h += `<p style="margin-top:14px"><a class="btn pri" href="#unit/${u.unit}/${d + 1}" style="text-decoration:none">Go to Day ${d + 1} →</a></p>`;
-    else { const nx = unitBy(u.unit + 1); h += `<p style="margin-top:14px">${nx ? `<a class="btn pri" href="#unit/${nx.unit}/1" style="text-decoration:none">Next lesson: Unit ${nx.unit} →</a>` : `<a class="btn pri" href="#exam" style="text-decoration:none">Take the Level 1 exam →</a>`}</p>`; }
+    else { const nx = unitBy(u.unit + 1); h += `<p style="margin-top:14px">${nx ? `<a class="btn pri" href="#unit/${nx.unit}/1" style="text-decoration:none">Next lesson: Unit ${nx.unit} →</a>` : `<a class="btn pri" href="#exam" style="text-decoration:none">Take the Level ${LVL} exam →</a>`}</p>`; }
   }
   return h;
 }
 function renderUnit(n, d) {
   const u = unitBy(n); if (!u) return renderHome();
   S.last = n; S.opened = S.opened || {}; S.opened[n] = true; save();
-  let h = `<div class="small muted">Level 1 · Unit ${u.unit} of ${U().length}</div><h2>${inline(u.title)}</h2>
+  let h = `<div class="small muted">Level ${LVL} · Unit ${u.unit} of ${U().length}</div><h2>${inline(u.title)}</h2>
     <div class="lede">Anchor text: ${inline(u.anchor)}</div>
     <div class="card"><strong>By the end of this unit you will be able to:</strong><ol>${u.objectives.map(o => `<li>${inline(o)}</li>`).join("")}</ol></div>
     <div class="tabs">${DAYS.map(([k, a, b]) => `<button class="tab ${k === d ? "on" : ""}" data-go="#unit/${n}/${k}">${a}${b ? `<span class="d">· ${b}</span>` : ""}${k && (S.days["u" + n] || [])[k] ? " ✓" : ""}</button>`).join("")}
@@ -286,7 +337,8 @@ function renderHome() {
   const weak = Object.keys(S.ex).filter(k => S.ex[k] === "wrong").length;
   const due = dueCards(1, 99).length;
   const words = units.filter(u => unitStarted(u.unit)).reduce((a, u) => a + u.vocab.length, 0);
-  let h = `<h2>Salve! Welcome back.</h2><div class="lede">Ecclesiastical Latin, Level 1: <i>Tirocinium</i> ("apprenticeship")</div>
+  let h = `<h2>Salve! Welcome back.</h2><div class="lede">Ecclesiastical Latin, Level ${LVL}: <i>${META.name}</i> ("${META.gloss}")</div>
+  ${LVL > 1 ? "" : (LEVELS[2] && LEVELS[2].units.length ? `<p class="small muted">Level 2 (<i>Profectus</i>) is ready too: switch with the <b>Level</b> buttons at the top of the menu. Each level keeps its own progress.</p>` : "")}
   <div class="grid">
     <div class="stat"><div class="big">${done}/${units.length}</div><div class="lbl">units complete</div></div>
     <div class="stat"><div class="big">${daysDone}/${totalDays}</div><div class="lbl">daily sessions done</div></div>
@@ -299,14 +351,14 @@ function renderHome() {
     const d = [1, 2, 3, 4, 5].find(k => !(S.days["u" + next.unit] || [])[k]) || 1;
     h += `<div class="card"><div class="small muted">Up next</div><h3 style="border:none;margin:4px 0">Unit ${next.unit}, Day ${d}: ${inline(next.title)}</h3>
       <p>${inline(DAYS[d - 1][2])} · about 15–20 minutes</p><a class="btn pri" style="text-decoration:none" href="#unit/${next.unit}/${d}">Start today's session →</a></div>`;
-  } else h += `<div class="card"><h3 style="border:none">All 13 units done. Deo gratias!</h3><a class="btn pri" href="#exam" style="text-decoration:none">Take the Level 1 exam →</a></div>`;
+  } else h += `<div class="card"><h3 style="border:none">All ${units.length} units done. Deo gratias!</h3><a class="btn pri" href="#exam" style="text-decoration:none">Take the Level ${LVL} exam →</a></div>`;
   h += `<h3>The whole level</h3><div class="tw"><table><thead><tr><th>#</th><th>Grammar</th><th>Anchor text</th><th>Progress</th></tr></thead><tbody>${units.map(u => `<tr><td>${u.unit}</td><td><a href="#unit/${u.unit}/1">${inline(u.grammarShort || u.title)}</a></td><td>${inline(u.anchor)}</td><td>${unitDone(u.unit) ? "✓ done" : unitDays(u.unit) + "/5"}</td></tr>`).join("")}</tbody></table></div>
   <h3>Back up your progress</h3><p class="small muted">Progress is saved in this browser. Export a backup now and then, especially before clearing browser data or switching computers.</p>
   <div class="toolbar"><button class="btn" onclick="exportProgress()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" style="display:none" onchange="importProgress(this)"></label><button class="btn bad" onclick="resetProgress()">Reset everything</button></div>`;
   document.getElementById("main").innerHTML = h;
 }
 function download(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); a.download = name; a.click(); }
-function exportProgress() { download("latin-progress-backup.json", JSON.stringify(S, null, 1)); }
+function exportProgress() { download(`latin-level${LVL}-progress-backup.json`, JSON.stringify(S, null, 1)); }
 function importProgress(inp) {
   const f = inp.files[0]; if (!f) return;
   f.text().then(t => {
@@ -317,7 +369,7 @@ function importProgress(inp) {
     save(); route(); alert("Progress imported.");
   }).catch(() => alert("That file could not be read."));
 }
-function resetProgress() { if (confirm("Erase all progress, answers and flashcard history? This cannot be undone.")) { localStorage.removeItem(KEY); location.reload(); } }
+function resetProgress() { if (confirm(`Erase all Level ${LVL} progress, answers and flashcard history? Other levels are not affected. This cannot be undone.`)) { localStorage.removeItem(KEY); location.reload(); } }
 
 /* ---------- flashcards (Leitner) ---------- */
 const INTERVAL = [0, 1, 2, 4, 8, 16, 32];
@@ -383,7 +435,7 @@ function renderReview() {
   if (!weak.length) h += `<p class="muted">Nothing to retry. Either you're doing very well or you haven't marked any answers yet.</p>`;
   weak.forEach(id => {
     const [a, b] = id.split("-"); const n = +b;
-    if (a[0] === "X") { const sec = COURSE.exam && COURSE.exam.sections[+a.slice(1)]; const it = sec && sec.items[n - 1]; if (it) h += exCard(id, n, it.q, it.a, { label: `Level 1 exam: ${sec.name}` }); return; }
+    if (a[0] === "X") { const sec = COURSE.exam && COURSE.exam.sections[+a.slice(1)]; const it = sec && sec.items[n - 1]; if (it) h += exCard(id, n, it.q, it.a, { label: `Level ${LVL} exam: ${sec.name}` }); return; }
     const u = unitBy(+a); const e = u && u.exercises[n - 1]; if (e) h += exCard(id, n, e.q, e.a, { label: `Unit ${u.unit}: ${u.short || u.title}` });
   });
   const started = U().filter(u => unitStarted(u.unit));
@@ -411,8 +463,8 @@ function renderExam() {
   });
   const pct = Math.round(earned / tot * 100);
   h += `<div class="card"><h3 style="border:none;margin-top:0">Your score: ${pct}%${allMarked ? "" : " (so far)"}</h3>
-   <p>${allMarked ? (pct >= 80 ? "<strong>Pass.</strong> Congratulations: you are ready for Level 2, <i>Profectus</i>." : "<strong>Not yet 80%.</strong> Go back over the items you missed (they're in Quiz me) and ask Claude for a remedial drill set.") : "Mark every item ✓ or ✗ to get your final score. Pass mark: 80%."}</p>
-   <p class="small muted">Paste your answers into the chat with Claude and say "grade my Level 1 exam" for detailed feedback and a weak-spot drill set.</p></div>`;
+   <p>${allMarked ? (pct >= 80 ? `<strong>Pass.</strong> Congratulations: ${LEVELS[LVL + 1] ? `you are ready for Level ${LVL + 1}, <i>${LEVELS[LVL + 1].meta.name}</i>.` : "you have finished this level."}` : "<strong>Not yet 80%.</strong> Go back over the items you missed (they're in Quiz me) and ask Claude for a remedial drill set.") : "Mark every item ✓ or ✗ to get your final score. Pass mark: 80%."}</p>
+   <p class="small muted">Paste your answers into the chat with Claude and say "grade my Level ${LVL} exam" for detailed feedback and a weak-spot drill set.</p></div>`;
   document.getElementById("main").innerHTML = h;
 }
 
@@ -444,12 +496,16 @@ Every prayer line and vocabulary word can be practiced aloud (the 🎙 buttons, 
 
 **Where model recordings come from**
 - **Your own model (best):** open *Model recording for this item* and record a priest, a choir director, or any reading you trust, or upload an audio file of just that line or word. It's kept in this browser.
-- **Computer voice:** an Italian computer voice, re-spelled to read Church Latin. It's close but not perfect. To make these files: (1) in Windows, open **Settings → Time & language → Speech → Add voices** and add **Italian**; (2) double-click **Make model voice files.cmd** in the app folder (it needs Node.js), or ask Claude to run it. Until then, items without your own model can be recorded and played back but not compared.
+- **Your browser's voice (recommended next):** the natural Italian voice behind the 🔊 buttons (best in Edge). On the Speak & compare page, open *Use your browser's natural Italian voice as the model* and click **Capture Unit N** or **Capture all units**. When the browser asks what to share, choose **Entire screen**, switch on **Share system audio**, and click **Share**. Only the sound is kept. Keep other sounds off while it runs.
+- **Basic Windows voice (fallback):** already built in for every item, re-spelled to read Church Latin, but more robotic. It's used only where there's no model of the two kinds above. To rebuild these files, double-click **Make model voice files.cmd** in the app folder (it needs Node.js), or ask Claude.
+
+All computer voices read Latin as Italian with re-spelling, so they're close but not perfect.
 
 **Everything is saved in this browser** on this computer. Use Dashboard → Export progress to keep a backup.
 
 ### Commands to use in your chat with Claude
-- **"Next lesson"**: you have the whole of Level 1 here already; use this for Level 2 when you get there.
+- **Levels:** use the **Level 1 / Level 2** buttons at the top of the menu. Each level has its own progress, flashcards and exam; export a backup of each.
+- **"Next lesson"**: Levels 1 and 2 are both here already; use this for Level 3 when you get there.
 - **"More drills"**: an extra exercise set on your current unit
 - **"Quiz me"**: mixed review weighted toward weak spots (also built in here)
 - **"Explain again"**: reteach a concept a different way

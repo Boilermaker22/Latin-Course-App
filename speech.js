@@ -5,8 +5,13 @@
   "use strict";
   const stripMd = s => String(s).replace(/\*\*|\*/g, "").trim();
 
+  // Level 1 keys stay "u3-p1" (so saved models keep working); later levels get "L2u3-p1".
+  const keyPrefix = u => ((u.level || 1) > 1 ? `L${u.level}` : "") + `u${u.unit}`;
+  // Audio file for a unit's basic Windows-voice models.
+  const audioFile = (level, unit) => `audio/${(level || 1) > 1 ? `L${level}-` : ""}unit${String(unit).padStart(2, "0")}.js`;
+
   function speechItems(u) {
-    const items = [];
+    const items = [], P = keyPrefix(u), level = u.level || 1;
     if (u.spotlight && u.spotlight.latin) {
       let i = 0;
       u.spotlight.latin.split("\n").forEach(line => {
@@ -16,7 +21,7 @@
           let t = part.replace(/(^|\s)[VR]\.\s/g, " ");
           t = stripMd(t).replace(/\s+/g, " ").trim();
           if (!/[a-zà-ÿæœǽ]/i.test(t)) return;
-          items.push({ key: `u${u.unit}-p${++i}`, unit: u.unit, kind: "line", text: t });
+          items.push({ key: `${P}-p${++i}`, unit: u.unit, level, kind: "line", text: t });
         });
       });
     }
@@ -24,7 +29,7 @@
       let t = String(v[0]).replace(/\([^)]*\)/g, "").replace(/\+.*$/, "").replace(/,\s*[mfn]\.\s*$/, "")
         .replace(/\s*\/\s*/g, ", ").replace(/\sN\.$/, "");
       t = stripMd(t).replace(/[,\s]+$/, "").trim();
-      items.push({ key: `u${u.unit}-w${idx + 1}`, unit: u.unit, kind: "word", text: t, say: v[1], meaning: v[2] });
+      items.push({ key: `${P}-w${idx + 1}`, unit: u.unit, level, kind: "word", text: t, say: v[1], meaning: v[2] });
     });
     return items;
   }
@@ -43,5 +48,7 @@
   }
 
   g.speechItems = speechItems;
+  g.keyPrefix = keyPrefix;
+  g.audioFile = audioFile;
   g.latinForTTS = latinForTTS;
 })(typeof window !== "undefined" ? window : globalThis);

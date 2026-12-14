@@ -1,6 +1,7 @@
 @echo off
-rem Makes the computer-voice model recordings for "Speak & compare".
-rem First add the Italian voice: Settings > Time & language > Speech > Add voices > Italian.
-node "%~dp0tools\build-model-audio.js" %*
+rem Makes the basic Windows-voice model recordings for "Speak & compare", for every level.
+rem Needs the Windows Italian voice: Settings > Time & language > Speech > Add voices > Italian.
+node "%~dp0tools\build-model-audio.js" --level 1 %*
+node "%~dp0tools\build-model-audio.js" --level 2 %*
 echo.
 pause

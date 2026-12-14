@@ -1,6 +1,6 @@
 # Synthesizes WAV files with a Windows (OneCore) voice.
 # Called by build-model-audio.js:  -Jobs <json file of [{key,text}]> -OutDir <folder> -Lang it
-param([Parameter(Mandatory)][string]$Jobs, [Parameter(Mandatory)][string]$OutDir, [string]$Lang = "it")
+param([Parameter(Mandatory)][string]$Jobs, [Parameter(Mandatory)][string]$OutDir, [string]$Lang = "it", [double]$Rate = 0.85)
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.Media.SpeechSynthesis.SpeechSynthesizer, Windows.Media.SpeechSynthesis, ContentType = WindowsRuntime]
@@ -15,7 +15,7 @@ if (-not $voice) {
 }
 $synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
 $synth.Voice = $voice
-try { $synth.Options.SpeakingRate = 0.85 } catch { }
+try { $synth.Options.SpeakingRate = $Rate } catch { }
 $list = Get-Content -Raw -Encoding UTF8 $Jobs | ConvertFrom-Json
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 foreach ($j in $list) {

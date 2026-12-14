@@ -2,8 +2,9 @@
    Record yourself, then overlay your voice on a model reading:
    loudness (stress), pitch (melody) and timing, aligned with dynamic time warping. */
 "use strict";
-const SP = { ctx: null, rec: null, stream: null, timer: null, raf: 0, cur: null, attempt: null, model: null, loaded: {}, urls: [] };
-function spCtx() { if (!SP.ctx) SP.ctx = new (window.AudioContext || window.webkitAudioContext)(); return SP.ctx; }
+const SP = { ctx: null, rec: null, stream: null, timer: null, raf: 0, cur: null, attempt: null, model: null, loaded: {}, urls: [], player: null, meterCtx: null };
+// Decoding only: an offline context holds no sound output open, and decodes straight to 16 kHz for analysis.
+function spCtx() { if (!SP.ctx) SP.ctx = new OfflineAudioContext(1, 1, 16000); return SP.ctx; }
 
 /* ---------- storage for your own model recordings (IndexedDB) ---------- */
 const IDB = {
@@ -28,21 +29,24 @@ const IDB = {
 };
 
 /* ---------- model audio: your recording > generated computer voice ---------- */
-function loadUnitAudio(n) {
-  if (SP.loaded[n]) return SP.loaded[n];
-  SP.loaded[n] = new Promise(res => {
+function loadUnitAudio(n, level) {
+  const src = audioFile(level || LVL, n);
+  if (SP.loaded[src]) return SP.loaded[src];
+  SP.loaded[src] = new Promise(res => {
     const s = document.createElement("script");
-    s.src = `audio/unit${String(n).padStart(2, "0")}.js`;
+    s.src = src;
     s.onload = () => res(true); s.onerror = () => res(false);
     document.head.appendChild(s);
   });
-  return SP.loaded[n];
+  return SP.loaded[src];
 }
 function b64Blob(b64, type) { const bin = atob(b64); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type }); }
 async function getModel(item) {
   let mine = null; try { mine = await IDB.get("model:" + item.key); } catch (e) { /* storage unavailable */ }
   if (mine && mine.blob) return { source: "mine", blob: mine.blob, name: mine.name };
-  await loadUnitAudio(item.unit);
+  let bv = null; try { bv = await IDB.get("bvoice:" + item.key); } catch (e) { }
+  if (bv && bv.blob) return { source: "browser", blob: bv.blob, name: bv.name };
+  await loadUnitAudio(item.unit, item.level);
   const b64 = (window.MODEL_AUDIO || {})[item.key];
   if (b64) return { source: "computer", blob: b64Blob(b64, "audio/wav") };
   return null;
@@ -248,7 +252,7 @@ function checklist(text) {
 
 /* ---------- recording ---------- */
 function spStop() {
-  clearTimeout(SP.timer); cancelAnimationFrame(SP.raf);
+  clearTimeout(SP.timer); cancelAnimationFrame(SP.raf); if (typeof spStopPlayback === "function" && !(SP.rec && SP.rec.state === "recording")) spStopPlayback();
   if (SP.rec && SP.rec.state === "recording") SP.rec.stop();
 }
 async function spRecord(asModel) {
@@ -256,19 +260,23 @@ async function spRecord(asModel) {
   if (SP.rec && SP.rec.state === "recording") { spStop(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { st.textContent = "This browser can't record audio. Use Chrome or Edge."; return; }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  spStopPlayback();
+  // Raw capture: with echo cancellation on, Chrome and Windows treat the page as a "call", which
+  // processes and turns down other sound (the model playback). Raw is also a truer recording of your voice.
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
   catch (e) { st.innerHTML = "The microphone is blocked or missing. Allow microphone access for this page (the icon at the right of the address bar), then try again."; return; }
   SP.stream = stream; const chunks = []; const rec = new MediaRecorder(stream); SP.rec = rec;
   const btn = document.getElementById(asModel ? "sp-recmodel" : "sp-rec"); const label = btn.textContent;
   btn.textContent = "■ Stop"; btn.classList.add("recording");
   const meter = document.getElementById("sp-meter"); meter.classList.remove("hidden");
-  const ac = spCtx(); if (ac.state === "suspended") ac.resume();
-  const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an); const buf = new Float32Array(an.fftSize);
+  const ac = new (window.AudioContext || window.webkitAudioContext)(); SP.meterCtx = ac;
+  const an = ac.createAnalyser(); an.fftSize = 1024; const srcNode = ac.createMediaStreamSource(stream); srcNode.connect(an); const buf = new Float32Array(an.fftSize);
   const tick = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; meter.firstElementChild.style.width = Math.min(100, Math.sqrt(s / buf.length) * 400) + "%"; SP.raf = requestAnimationFrame(tick); }; tick();
   st.textContent = asModel ? "Recording the model… click Stop when finished." : "Recording… speak now, then click Stop.";
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = async () => {
     stream.getTracks().forEach(t => t.stop()); cancelAnimationFrame(SP.raf); meter.classList.add("hidden");
+    try { srcNode.disconnect(); ac.close(); } catch (e) { } SP.meterCtx = null; SP.stream = null;
     btn.textContent = label; btn.classList.remove("recording");
     const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
     if (asModel) { await IDB.put("model:" + SP.cur.key, { blob, name: "recorded " + new Date().toLocaleDateString(), date: Date.now() }); st.textContent = "Model saved for this item."; await spRefreshModel(); }
@@ -284,13 +292,16 @@ async function spRefreshModel() {
   SP.model = await getModel(item);
   if (!SP.model) { src.textContent = "none yet"; mb.disabled = true; del.disabled = true; document.getElementById("sp-both").disabled = true; return; }
   SP.model.url = trackUrl(SP.model.blob);
-  src.textContent = SP.model.source === "mine" ? "your own recording (" + (SP.model.name || "file") + ")" : "computer voice (Italian, approximate)";
+  src.textContent = SP.model.source === "mine" ? "your own recording (" + (SP.model.name || "file") + ")"
+    : SP.model.source === "browser" ? "browser voice: " + (SP.model.name || "Italian") : "basic Windows computer voice (Italian, approximate)";
   mb.disabled = false; del.disabled = SP.model.source !== "mine";
   document.getElementById("sp-both").disabled = !SP.attempt;
   try { SP.model.an = analyze(await spDecode(SP.model.blob)); } catch (e) { src.textContent += " (could not be analyzed)"; SP.model.an = null; }
   if (SP.attempt) spAnalyzeAttempt();
 }
-function play(url, then) { const a = new Audio(url); if (then) a.onended = then; a.play(); return a; }
+// One player at a time, so clicks never stack two recordings on top of each other.
+function spStopPlayback() { if (SP.player) { SP.player.onended = null; SP.player.pause(); SP.player = null; } clearTimeout(SP.chain); if (window.speechSynthesis) speechSynthesis.cancel(); }
+function play(url, then) { spStopPlayback(); const a = new Audio(url); SP.player = a; a.onended = () => { if (SP.player === a) SP.player = null; if (then) then(); }; a.play().catch(() => { }); return a; }
 const band = v => v == null ? "n/a" : v >= 80 ? "very close" : v >= 60 ? "close" : v >= 40 ? "some differences" : "quite different";
 function bar(label, v, hint) {
   return `<div class="sbar"><div class="sl">${label}<div class="small muted">${hint}</div></div><div class="bar"><div style="width:${v == null ? 0 : v}%"></div></div><div class="sv">${v == null ? "n/a" : v + "%"}<div class="small muted">${band(v)}</div></div></div>`;
@@ -356,13 +367,75 @@ function spMount(item, el) {
   const $ = id => document.getElementById(id);
   $("sp-model").onclick = () => SP.model && play(SP.model.url);
   $("sp-me").onclick = () => SP.attempt && play(SP.attempt.url);
-  $("sp-both").onclick = () => SP.model && SP.attempt && play(SP.model.url, () => setTimeout(() => play(SP.attempt.url), 400));
-  $("sp-tts").onclick = () => speak(item.text);
+  $("sp-both").onclick = () => SP.model && SP.attempt && play(SP.model.url, () => { SP.chain = setTimeout(() => play(SP.attempt.url), 400); });
+  $("sp-tts").onclick = () => { spStopPlayback(); speak(item.text); };
   $("sp-rec").onclick = () => spRecord(false);
   $("sp-recmodel").onclick = () => spRecord(true);
   $("sp-up").onchange = async e => { const f = e.target.files[0]; if (!f) return; await IDB.put("model:" + item.key, { blob: f, name: f.name, date: Date.now() }); $("sp-status").textContent = "Model saved for this item."; spRefreshModel(); };
   $("sp-delmodel").onclick = async () => { if (!confirm("Remove your model recording for this item?")) return; await IDB.del("model:" + item.key); spRefreshModel(); };
   spRefreshModel();
+}
+
+/* ---------- capture the browser's own (natural) Italian voice as the model ----------
+   Browsers don't let a page record their speech voice directly, so we record the computer's
+   sound output instead: the user shares their screen with "Share system audio" on, we keep only
+   the audio, speak each item, and save each one. */
+const CAP = { running: false, cancel: false };
+function capStatus(t) { const el = document.getElementById("cap-status"); if (el) el.innerHTML = t; }
+function speakOnce(text, voice) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(latinForTTS(text));
+    if (voice) u.voice = voice; u.lang = voice ? voice.lang : "it-IT"; u.rate = 0.85;
+    let done = false; const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+    const t = setTimeout(fin, 5000 + text.length * 160);
+    u.onend = fin; u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function captureVoice(units) {
+  if (CAP.running) { CAP.cancel = true; return; }
+  const voice = italianVoice();
+  if (!voice) { capStatus("Your browser has no Italian voice, so there is nothing to capture."); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { capStatus("This browser can't capture its sound. Use Edge or Chrome."); return; }
+  spStop(); spStopPlayback();
+  let stream;
+  try { stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, systemAudio: "include", selfBrowserSurface: "exclude" }); }
+  catch (e) { capStatus("Capture was cancelled."); return; }
+  stream.getVideoTracks().forEach(t => t.stop());
+  const audio = stream.getAudioTracks();
+  if (!audio.length) { capStatus("<b>No sound was shared.</b> Try again: choose the <b>Entire screen</b> tab and switch on <b>Share system audio</b> at the bottom of the window."); return; }
+  const aStream = new MediaStream(audio), btn = document.getElementById("cap-go"), btnAll = document.getElementById("cap-all");
+  CAP.running = true; CAP.cancel = false;
+  const active = units.length > 1 ? btnAll : btn, label = active.textContent; active.textContent = "■ Stop capturing"; (active === btn ? btnAll : btn).disabled = true;
+  const list = []; units.forEach(u => speechItems(u).forEach(it => list.push(it)));
+  let saved = 0, checked = false;
+  try {
+    for (let i = 0; i < list.length && !CAP.cancel; i++) {
+      const it = list[i];
+      capStatus(`Recording ${i + 1} of ${list.length}: <i>${esc(it.text)}</i><br><span class="muted">Keep other sounds off until it finishes.</span>`);
+      const chunks = [], rec = new MediaRecorder(aStream);
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      const stopped = new Promise(r => rec.onstop = r);
+      rec.start(); await sleep(250); await speakOnce(it.text, voice); await sleep(450); rec.stop(); await stopped;
+      const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+      if (!checked) {
+        try { analyze(await spDecode(blob)); checked = true; }
+        catch (e) { capStatus("<b>No sound came through.</b> Stop, then try again and make sure <b>Share system audio</b> is switched on, and that your volume isn't muted."); break; }
+      }
+      await IDB.put("bvoice:" + it.key, { blob, name: voice.name, date: Date.now() }); saved++;
+    }
+  } finally {
+    audio.forEach(t => t.stop()); speechSynthesis.cancel(); CAP.running = false;
+    active.textContent = label; btn.disabled = btnAll.disabled = false;
+  }
+  if (checked) capStatus(`${CAP.cancel ? "Stopped. " : "Done. "}Saved ${saved} recordings of <b>${esc(voice.name)}</b>. They are now the models (your own recordings still come first).`);
+  const m = location.hash.match(/^#speak\/(\d+)\/?(.*)$/); if (m) renderSpeak(+m[1], m[2] || undefined);
+}
+async function deleteCaptured(n) {
+  if (!confirm(`Delete the captured browser-voice models for Unit ${n}? You can capture them again any time.`)) return;
+  const ks = (await IDB.keys()).filter(k => String(k).startsWith(`bvoice:${keyPrefix(unitBy(n))}-`));
+  for (const k of ks) await IDB.del(k);
+  renderSpeak(n);
 }
 
 /* ---------- the lab page ---------- */
@@ -376,14 +449,27 @@ async function renderSpeak(n, key) {
     <div class="toolbar">Unit <select id="spu">${U().map(x => `<option value="${x.unit}" ${x.unit === n ? "selected" : ""}>${x.unit}. ${esc((x.short || x.title).replace(/\*/g, ""))}</option>`).join("")}</select>
       <span class="small muted" id="spsum"></span></div>
     <div class="card small">Use headphones if you can, so the model isn't picked up by your microphone. The first time you record, the browser will ask for microphone permission.</div>
+    <details class="card small" id="capcard"><summary><b>Use your browser's natural Italian voice as the model</b> <span id="cap-voice" class="muted"></span></summary>
+      <p>This records the browser's voice (the 🔊 voice) reading every line and word, so it becomes the model you compare against. Browsers only allow this through screen sharing:</p>
+      <ol><li>Click a capture button. A "Choose what to share" window opens.</li>
+      <li>Choose <b>Entire screen</b>, switch on <b>Share system audio</b>, and click <b>Share</b>. Only the sound is kept; nothing is saved from the picture.</li>
+      <li>Leave it running with other sounds off. A unit takes 1–2 minutes; all 13 take about 20.</li></ol>
+      <div class="toolbar"><button class="btn pri" id="cap-go">● Capture Unit ${n}</button><button class="btn" id="cap-all">● Capture all units</button><button class="btn bad" id="cap-del">Delete Unit ${n} captures</button></div>
+      <div id="cap-status" style="min-height:1.4em"></div>
+    </details>
     <h3>Prayer lines</h3>${lines.map(row).join("") || "<p class='muted'>None in this unit.</p>"}
     <h3>Words</h3>${words.map(row).join("")}`;
   document.getElementById("spu").onchange = e => { location.hash = `#speak/${e.target.value}`; };
+  document.getElementById("cap-go").onclick = () => captureVoice([u]);
+  document.getElementById("cap-all").onclick = () => captureVoice(U().slice().sort((a, b) => a.unit - b.unit));
+  document.getElementById("cap-del").onclick = () => deleteCaptured(n);
+  const iv = italianVoice(); document.getElementById("cap-voice").textContent = iv ? "· " + iv.name : "· no Italian voice found in this browser";
   const it = items.find(i => i.key === key);
   if (it) { const el = document.getElementById("sppanel"); spMount(it, el); setTimeout(() => el.previousElementSibling.scrollIntoView({ block: "start", behavior: "smooth" }), 50); }
-  const hasAudio = await loadUnitAudio(n); let mine = 0;
-  try { mine = (await IDB.keys()).filter(k => String(k).startsWith(`model:u${n}-`)).length; } catch (e) { }
+  const hasAudio = await loadUnitAudio(n); let mine = 0, bv = 0;
+  try { const ks = (await IDB.keys()).map(String); const P = keyPrefix(u); mine = ks.filter(k => k.startsWith(`model:${P}-`)).length; bv = ks.filter(k => k.startsWith(`bvoice:${P}-`)).length; } catch (e) { }
   const comp = items.filter(i => (window.MODEL_AUDIO || {})[i.key]).length;
   const sum = document.getElementById("spsum");
-  if (sum) sum.textContent = `Models: ${comp} computer-voice${hasAudio ? "" : " (not generated yet)"} · ${mine} of your own · ${items.length} items`;
+  if (sum) sum.textContent = `Models for ${items.length} items: ${mine} your own · ${bv} browser voice · ${comp} basic Windows voice${hasAudio ? "" : " (not generated)"}`;
+  if (!bv && !it) document.getElementById("capcard").open = true;
 }
