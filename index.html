@@ -107,7 +107,8 @@ details summary{cursor:pointer;margin:6px 0}
 <script>
 window.LEVELS = {
   1: { units: [], exam: null, meta: { n: 1, name: "Tirocinium", gloss: "apprenticeship" } },
-  2: { units: [], exam: null, meta: { n: 2, name: "Profectus", gloss: "progress" } }
+  2: { units: [], exam: null, meta: { n: 2, name: "Profectus", gloss: "progress" } },
+  3: { units: [], exam: null, meta: { n: 3, name: "Perfectio", gloss: "completion" } }
 };
 window.COURSE = LEVELS[1];
 </script>
@@ -145,6 +146,25 @@ window.COURSE = LEVELS[1];
 <script src="lessons/level2/unit17.js"></script>
 <script src="lessons/level2/unit18.js"></script>
 <script src="lessons/level2/exam.js"></script>
+<script>COURSE = LEVELS[3];</script>
+<script src="lessons/level3/unit01.js"></script>
+<script src="lessons/level3/unit02.js"></script>
+<script src="lessons/level3/unit03.js"></script>
+<script src="lessons/level3/unit04.js"></script>
+<script src="lessons/level3/unit05.js"></script>
+<script src="lessons/level3/unit06.js"></script>
+<script src="lessons/level3/unit07.js"></script>
+<script src="lessons/level3/unit08.js"></script>
+<script src="lessons/level3/unit09.js"></script>
+<script src="lessons/level3/unit10.js"></script>
+<script src="lessons/level3/unit11.js"></script>
+<script src="lessons/level3/unit12.js"></script>
+<script src="lessons/level3/unit13.js"></script>
+<script src="lessons/level3/unit14.js"></script>
+<script src="lessons/level3/unit15.js"></script>
+<script src="lessons/level3/unit16.js"></script>
+<script src="lessons/level3/unit17.js"></script>
+<script src="lessons/level3/exam.js"></script>
 <script>
 // Pick the level being studied (chosen in the menu); each level keeps its own progress.
 Object.keys(LEVELS).forEach(k => LEVELS[k].units.forEach(u => u.level = +k));
@@ -338,7 +358,7 @@ function renderHome() {
   const due = dueCards(1, 99).length;
   const words = units.filter(u => unitStarted(u.unit)).reduce((a, u) => a + u.vocab.length, 0);
   let h = `<h2>Salve! Welcome back.</h2><div class="lede">Ecclesiastical Latin, Level ${LVL}: <i>${META.name}</i> ("${META.gloss}")</div>
-  ${LVL > 1 ? "" : (LEVELS[2] && LEVELS[2].units.length ? `<p class="small muted">Level 2 (<i>Profectus</i>) is ready too: switch with the <b>Level</b> buttons at the top of the menu. Each level keeps its own progress.</p>` : "")}
+  ${(() => { const others = Object.keys(LEVELS).filter(k => +k !== LVL && LEVELS[k].units.length); return others.length ? `<p class="small muted">${others.map(k => `Level ${k} (<i>${LEVELS[k].meta.name}</i>)`).join(" and ")} ${others.length > 1 ? "are" : "is"} also available: switch with the <b>Level</b> buttons at the top of the menu. Each level keeps its own progress.</p>` : ""; })()}
   <div class="grid">
     <div class="stat"><div class="big">${done}/${units.length}</div><div class="lbl">units complete</div></div>
     <div class="stat"><div class="big">${daysDone}/${totalDays}</div><div class="lbl">daily sessions done</div></div>
@@ -464,6 +484,7 @@ function renderExam() {
   const pct = Math.round(earned / tot * 100);
   h += `<div class="card"><h3 style="border:none;margin-top:0">Your score: ${pct}%${allMarked ? "" : " (so far)"}</h3>
    <p>${allMarked ? (pct >= 80 ? `<strong>Pass.</strong> Congratulations: ${LEVELS[LVL + 1] ? `you are ready for Level ${LVL + 1}, <i>${LEVELS[LVL + 1].meta.name}</i>.` : "you have finished this level."}` : "<strong>Not yet 80%.</strong> Go back over the items you missed (they're in Quiz me) and ask Claude for a remedial drill set.") : "Mark every item ✓ or ✗ to get your final score. Pass mark: 80%."}</p>
+   ${allMarked && pct >= 80 && X.pass ? md(X.pass) : ""}
    <p class="small muted">Paste your answers into the chat with Claude and say "grade my Level ${LVL} exam" for detailed feedback and a weak-spot drill set.</p></div>`;
   document.getElementById("main").innerHTML = h;
 }
