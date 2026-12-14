@@ -227,14 +227,35 @@ function loadVoices() {
   const el = document.getElementById("cap-voice"), v = italianVoice(); if (el && v) el.textContent = "· " + v.name;
 }
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-function speak(t) {
-  if (!window.speechSynthesis) { alert("Speech is not available in this browser."); return; }
-  speechSynthesis.cancel();
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+// Phones: voices load late, cancel()+speak() can drop the speech, an unreferenced utterance can be
+// garbage-collected, and a listed voice may not be installed. Each case is handled below.
+function speak(t, _plain) {
+  const S = window.speechSynthesis;
+  if (!S) { alert("Speech is not available in this browser."); return; }
+  if (!voices.length) loadVoices();
+  if (S.speaking || S.pending) S.cancel();
+  if (S.paused) S.resume();
   const u = new SpeechSynthesisUtterance(latinForTTS(String(t).replace(/[*_]/g, "")));
-  const v = italianVoice();
-  if (!v && !speak.warned) { speak.warned = true; alert("No Italian voice is available in this browser, so the Latin may be read with an English accent. In Edge or Chrome, connect to the internet, or add the Italian voice in Windows Settings → Time & language → Speech."); }
+  const v = _plain ? null : italianVoice();
+  if (!v && !_plain && !speak.warned && !IS_MOBILE && voices.length) { speak.warned = true; alert("No Italian voice is available in this browser, so the Latin may be read with an English accent. In Edge or Chrome, connect to the internet, or add the Italian voice in Windows Settings → Time & language → Speech."); }
   if (v) u.voice = v; u.lang = v ? v.lang : "it-IT"; u.rate = 0.85;
-  speechSynthesis.speak(u);
+  let started = false;
+  u.onstart = () => { started = true; };
+  u.onerror = e => {
+    // A listed voice that isn't really installed: try again with just the language.
+    if (!_plain && e && !/interrupted|canceled/.test(e.error || "")) speak(t, true);
+  };
+  speak.current = u; // keep a reference so the browser doesn't drop it
+  S.speak(u);
+  clearTimeout(speak.watch);
+  speak.watch = setTimeout(() => {
+    if (started || S.speaking || speak.current !== u) return;
+    if (!_plain) { speak(t, true); return; }
+    if (!speak.toldSilent) { speak.toldSilent = true; alert(IS_MOBILE
+      ? "Your phone didn't play the voice. Check that: (1) the volume is up and, on iPhone, the silent switch is off (silent mode mutes this voice); (2) your phone has a text-to-speech voice: Android: Settings → search \"Text-to-speech\" → install Google Speech Services and the Italian voice; iPhone: Settings → Accessibility → Spoken Content → Voices → Italian."
+      : "The browser didn't play the voice. Check your volume, or try Edge or Chrome."); }
+  }, 2500);
 }
 // Prefer the natural-sounding online voices (Edge: "... Online (Natural)", Chrome: "Google italiano").
 function italianVoice() {
