@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecclesiastical Latin · Level 1 (Tirocinium)</title>
+<style>
+:root{--bg:#faf7f2;--panel:#fffdf9;--ink:#2a2420;--muted:#6f655c;--line:#e4dcd0;--accent:#8a1c1c;--gold:#9a6f0a;--soft:#f3ece1;--good:#2e7d32;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1917;--panel:#23201d;--ink:#ece6dd;--muted:#a59b90;--line:#3a352f;--accent:#e58a7a;--gold:#d9b25a;--soft:#2d2925;--good:#86c98a;--bad:#f08a80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.6 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit;color:inherit}
+select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+nav{border-right:1px solid var(--line);background:var(--panel);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:19px;margin:0 0 2px;color:var(--accent);letter-spacing:.3px}
+nav .sub{font-size:13px;color:var(--muted);margin-bottom:14px;font-style:italic}
+nav a.item{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}
+nav a.item:hover{background:var(--soft)}
+nav a.item.on{background:var(--soft);outline:1px solid var(--line)}
+nav a.item .n{min-width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav a.item .ck{margin-left:auto;font-size:13px;color:var(--good)}
+nav .grp{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 8px 6px}
+main{padding:28px 40px 80px;max-width:980px;width:100%}
+h2{font-size:28px;margin:0 0 4px;color:var(--accent);line-height:1.25}
+h3{font-size:22px;margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h4{font-size:18px;margin:22px 0 6px}
+h5{font-size:16px;margin:16px 0 4px}
+.lede{color:var(--muted);font-style:italic;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:15px}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab .d{font-size:12px;margin-left:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.latin{font-size:21px;line-height:1.7;padding:14px 18px;background:var(--soft);border-radius:10px;border:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:15px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.good{color:var(--good)}.btn.bad{color:var(--bad)}
+.btn.sel.good{background:var(--good);color:#fff;border-color:var(--good)}
+.btn.sel.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.spk{border:none;background:none;cursor:pointer;font-size:16px;padding:0 4px;opacity:.75}
+.spk:hover{opacity:1}
+.ex .qn{font-weight:bold;color:var(--accent);margin-right:6px}
+.ex textarea{width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--bg);margin-top:6px;font-size:15.5px}
+.ex .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ans{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--soft);border-left:4px solid var(--good)}
+.hidden{display:none}
+.daydone{display:flex;align-items:center;gap:10px;margin:26px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat .big{font-size:30px;color:var(--accent);line-height:1.1}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:var(--accent)}
+.fc{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:26px;cursor:pointer}
+.fc .back{font-size:20px;color:var(--muted);margin-top:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+pre.cards{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px;max-height:300px;overflow:auto}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.menu-toggle{display:none}
+@media (max-width:820px){
+ .app{grid-template-columns:1fr}
+ nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+ nav .list{display:none}nav.open .list{display:block}
+ .menu-toggle{display:inline-block;margin-top:6px}
+ main{padding:18px 16px 60px}
+}
+@media print{nav,.tabs,.daydone,.row,.toolbar,.spk,textarea{display:none!important}.app{display:block}.hidden.ans{display:block!important}main{max-width:none;padding:0}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav">
+  <h1>Lingua Ecclesiae</h1>
+  <div class="sub">Level 1 · <i>Tirocinium</i></div>
+  <button class="btn menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰ Menu</button>
+  <div class="list" id="navlist"></div>
+</nav>
+<main id="main"></main>
+</div>
+
+<script>window.COURSE = { units: [], exam: null };</script>
+<script src="lessons/unit01.js"></script>
+<script src="lessons/unit02.js"></script>
+<script src="lessons/unit03.js"></script>
+<script src="lessons/unit04.js"></script>
+<script src="lessons/unit05.js"></script>
+<script src="lessons/unit06.js"></script>
+<script src="lessons/unit07.js"></script>
+<script src="lessons/unit08.js"></script>
+<script src="lessons/unit09.js"></script>
+<script src="lessons/unit10.js"></script>
+<script src="lessons/unit11.js"></script>
+<script src="lessons/unit12.js"></script>
+<script src="lessons/unit13.js"></script>
+<script src="lessons/exam.js"></script>
+<script>
+"use strict";
+const KEY = "latinCourse.level1.v1";
+const S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+S.days = S.days || {}; S.ex = S.ex || {}; S.ans = S.ans || {}; S.cards = S.cards || {};
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+const U = () => COURSE.units.slice().sort((a, b) => a.unit - b.unit);
+const unitBy = n => COURSE.units.find(u => u.unit === n);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/* ---------- tiny markdown ---------- */
+function inline(s) {
+  return s.replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/(^|[^\w*])\*\*\*(?=\S)(.+?)\*\*\*(?!\w)/g, "$1<strong><em>$2</em></strong>")
+    .replace(/\*\*([^*].*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, "$1<em>$2</em>");
+}
+function md(src) {
+  if (!src) return "";
+  const L = String(src).replace(/\r/g, "").split("\n"); const out = []; let i = 0;
+  const isBlock = l => /^(#{1,4}\s|>|\s*\||\s*[-•]\s|\s*\d+[.)]\s|---+\s*$)/.test(l);
+  while (i < L.length) {
+    const l = L[i]; let m;
+    if (!l.trim()) { i++; continue; }
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { const n = Math.min(m[1].length + 2, 5); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (/^---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (/^\s*\|/.test(l)) {
+      const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++].trim());
+      const cells = r => r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+      const head = cells(rows[0]); const body = rows.slice(1).filter(r => !/^[|\s:\-]+$/.test(r));
+      out.push('<div class="tw"><table><thead><tr>' + head.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>" +
+        body.map(r => "<tr>" + cells(r).map(c => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>");
+      continue;
+    }
+    if (/^>/.test(l)) { const b = []; while (i < L.length && /^>/.test(L[i])) b.push(L[i++].replace(/^>\s?/, "")); out.push("<blockquote>" + md(b.join("\n")) + "</blockquote>"); continue; }
+    if (/^\s*[-•]\s/.test(l)) { const b = []; while (i < L.length && /^\s*[-•]\s/.test(L[i])) b.push(L[i++].replace(/^\s*[-•]\s+/, "")); out.push("<ul>" + b.map(x => `<li>${inline(x)}</li>`).join("") + "</ul>"); continue; }
+    if (/^\s*\d+[.)]\s/.test(l)) { const b = []; while (i < L.length && /^\s*\d+[.)]\s/.test(L[i])) b.push(L[i++].replace(/^\s*\d+[.)]\s+/, "")); out.push("<ol>" + b.map(x => `<li>${inline(x)}</li>`).join("") + "</ol>"); continue; }
+    const p = []; while (i < L.length && L[i].trim() && !(p.length && isBlock(L[i]))) p.push(L[i++]);
+    out.push("<p>" + inline(p.join("<br>")) + "</p>");
+  }
+  return out.join("\n");
+}
+
+/* ---------- speech (Italian voice ≈ Ecclesiastical pronunciation) ---------- */
+let voices = [];
+function loadVoices() { voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(t) {
+  if (!window.speechSynthesis) { alert("Speech is not available in this browser."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(t).replace(/[*_]/g, ""));
+  const v = voices.find(v => /^it/i.test(v.lang));
+  if (v) u.voice = v; u.lang = v ? v.lang : "it-IT"; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+const headword = s => s.split(/[,(]/)[0].replace(/\s*\/.*$/, "").trim();
+const spk = t => `<button class="spk" title="Hear it (Italian voice, approximate)" data-say="${esc(t)}">🔊</button>`;
+
+/* ---------- nav ---------- */
+function unitDone(n) { const d = S.days["u" + n] || []; return [1, 2, 3, 4, 5].every(k => d[k]); }
+function unitDays(n) { const d = S.days["u" + n] || []; return [1, 2, 3, 4, 5].filter(k => d[k]).length; }
+function unitStarted(n) { return !!((S.opened || {})[n]) || unitDays(n) > 0; }
+function renderNav(active) {
+  let h = `<a class="item ${active === "home" ? "on" : ""}" href="#home"><span class="n">⌂</span>Dashboard</a>`;
+  h += `<a class="item ${active === "cards" ? "on" : ""}" href="#cards"><span class="n">❏</span>Flashcards</a>`;
+  h += `<a class="item ${active === "review" ? "on" : ""}" href="#review"><span class="n">↺</span>Quiz me / weak spots</a>`;
+  h += `<div class="grp">Units</div>`;
+  for (const u of U()) {
+    const dn = unitDays(u.unit);
+    h += `<a class="item ${active === "u" + u.unit ? "on" : ""}" href="#unit/${u.unit}"><span class="n">${u.unit}</span><span>${inline(esc(u.short || u.title))}</span><span class="ck">${unitDone(u.unit) ? "✓" : dn ? dn + "/5" : ""}</span></a>`;
+  }
+  h += `<div class="grp">Assessment</div>`;
+  h += `<a class="item ${active === "exam" ? "on" : ""}" href="#exam"><span class="n">✠</span>Level 1 exam</a>`;
+  h += `<a class="item ${active === "help" ? "on" : ""}" href="#help"><span class="n">?</span>How to use / commands</a>`;
+  document.getElementById("navlist").innerHTML = h;
+}
+
+/* ---------- exercises ---------- */
+function exCard(id, num, q, a, opts = {}) {
+  const st = S.ex[id]; const typed = S.ans[id] || "";
+  return `<div class="card ex" data-id="${id}">
+    ${opts.label ? `<div class="small muted">${opts.label}</div>` : ""}
+    <div><span class="qn">${num}.</span>${md(q).replace(/^<p>/, "").replace(/<\/p>$/, "")}</div>
+    <textarea placeholder="Your answer (saved on this computer)" data-ans="${id}">${esc(typed)}</textarea>
+    <div class="row">
+      <button class="btn" data-show="${id}">Show answer</button>
+      <button class="btn good ${st === "right" ? "sel" : ""}" data-mark="${id}" data-v="right">✓ I got it</button>
+      <button class="btn bad ${st === "wrong" ? "sel" : ""}" data-mark="${id}" data-v="wrong">✗ I missed it</button>
+    </div>
+    <div class="ans hidden" id="ans-${id}">${md(a)}</div>
+  </div>`;
+}
+
+/* ---------- unit view ---------- */
+const DAYS = [
+  [1, "Day 1", "Warm-up & vocabulary"], [2, "Day 2", "Grammar"], [3, "Day 3", "Spotlight"],
+  [4, "Day 4", "Drills A"], [5, "Day 5", "Drills B, Mass & cards"], [0, "Whole lesson", ""]
+];
+function vocabTable(u) {
+  return `<div class="tw"><table><thead><tr><th>#</th><th>Latin (dictionary form)</th><th>Say it</th><th>Meaning</th><th>Derivative</th><th>Where you meet it</th></tr></thead><tbody>` +
+    u.vocab.map((v, i) => `<tr><td>${i + 1}</td><td><strong>${inline(v[0])}</strong> ${spk(headword(v[0]))}</td><td>${inline(v[1])}</td><td>${inline(v[2])}</td><td>${inline(v[3])}</td><td>${inline(v[4])}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+function cardsText(u) { return u.vocab.map(v => `${v[0].replace(/\*/g, "")} ; ${v[2].replace(/\*/g, "")}`).join("\n"); }
+function sectionDay(u, d) {
+  let h = "";
+  if (d === 1 || d === 0) {
+    h += `<h3>Review warm-up</h3>`;
+    h += u.warmup.map((w, i) => `<div class="card"><span class="qn" style="color:var(--accent);font-weight:bold">${i + 1}.</span> ${inline(w.q)}
+      <div class="row" style="margin-top:6px"><button class="btn" data-toggle="wu-${u.unit}-${i}">Show answer</button></div>
+      <div class="ans hidden" id="wu-${u.unit}-${i}">${md(w.a)}</div></div>`).join("");
+    h += `<h3>Vocabulary</h3>${md(u.vocabIntro || "")}${vocabTable(u)}${md(u.vocabNotes || "")}`;
+  }
+  if (d === 2 || d === 0) h += `<h3>Grammar</h3>${md(u.grammar)}`;
+  if (d === 3 || d === 0) {
+    const s = u.spotlight;
+    h += `<h3>Liturgical text spotlight: ${inline(s.title)}</h3><p class="muted small">${inline(s.source)}</p>
+      <div class="latin">${md(s.latin)} <div style="text-align:right">${spk(s.latin.replace(/\*\*|\*|[VR]\.\s|—/g, " "))}</div></div>
+      ${s.sayIt ? `<p><strong>Say it:</strong> <i>${inline(s.sayIt)}</i></p>` : ""}
+      <h4>Interlinear gloss</h4>
+      <div class="tw"><table><thead><tr><th>Latin</th><th>Gloss</th><th>Grammar note</th></tr></thead><tbody>${s.gloss.map(g => `<tr><td><strong>${inline(g[0])}</strong></td><td>${inline(g[1])}</td><td>${inline(g[2])}</td></tr>`).join("")}</tbody></table></div>
+      <p><strong>Literal:</strong> ${inline(s.literal)}</p><p><strong>Natural:</strong> ${inline(s.natural)}</p>
+      <h4>Its place, history and meaning</h4>${md(s.notes)}`;
+  }
+  if (d === 4 || d === 0) {
+    h += `<h3>Practice exercises: drill set A</h3>`;
+    u.exercises.forEach((e, i) => { if (i < 8) h += exCard(`${u.unit}-${i + 1}`, i + 1, e.q, e.a); });
+  }
+  if (d === 5 || d === 0) {
+    h += `<h3>Practice exercises: drill set B</h3>`;
+    u.exercises.forEach((e, i) => { if (i >= 8) h += exCard(`${u.unit}-${i + 1}`, i + 1, e.q, e.a); });
+    h += `<h3>Listen for it at Mass</h3><ol>${u.listen.map(x => `<li>${inline(x)}</li>`).join("")}</ol>`;
+    h += `<h3>Flashcards</h3><p>Study them in the <a href="#cards">Flashcards</a> tab, or copy them into Anki / Quizlet (<code>Latin ; English</code>):</p>
+      <div class="toolbar"><button class="btn" data-copy="${u.unit}">Copy cards</button><button class="btn" data-dl="${u.unit}">Download .txt</button></div>
+      <pre class="cards">${esc(cardsText(u))}</pre>`;
+  }
+  if (d > 0) {
+    const on = (S.days["u" + u.unit] || [])[d];
+    h += `<label class="daydone"><input type="checkbox" data-day="${u.unit}-${d}" ${on ? "checked" : ""}> I finished <strong>Day ${d}</strong> of Unit ${u.unit}</label>`;
+    if (d < 5) h += `<p style="margin-top:14px"><a class="btn pri" href="#unit/${u.unit}/${d + 1}" style="text-decoration:none">Go to Day ${d + 1} →</a></p>`;
+    else { const nx = unitBy(u.unit + 1); h += `<p style="margin-top:14px">${nx ? `<a class="btn pri" href="#unit/${nx.unit}/1" style="text-decoration:none">Next lesson: Unit ${nx.unit} →</a>` : `<a class="btn pri" href="#exam" style="text-decoration:none">Take the Level 1 exam →</a>`}</p>`; }
+  }
+  return h;
+}
+function renderUnit(n, d) {
+  const u = unitBy(n); if (!u) return renderHome();
+  S.last = n; S.opened = S.opened || {}; S.opened[n] = true; save();
+  let h = `<div class="small muted">Level 1 · Unit ${u.unit} of ${U().length}</div><h2>${inline(u.title)}</h2>
+    <div class="lede">Anchor text: ${inline(u.anchor)}</div>
+    <div class="card"><strong>By the end of this unit you will be able to:</strong><ol>${u.objectives.map(o => `<li>${inline(o)}</li>`).join("")}</ol></div>
+    <div class="tabs">${DAYS.map(([k, a, b]) => `<button class="tab ${k === d ? "on" : ""}" data-go="#unit/${n}/${k}">${a}${b ? `<span class="d">· ${b}</span>` : ""}${k && (S.days["u" + n] || [])[k] ? " ✓" : ""}</button>`).join("")}
+    <button class="tab" onclick="printLesson(${n})">🖨 Print</button></div>`;
+  h += sectionDay(u, d);
+  document.getElementById("main").innerHTML = h;
+}
+function printLesson(n) { location.hash = `#unit/${n}/0`; setTimeout(() => window.print(), 300); }
+
+/* ---------- home ---------- */
+function renderHome() {
+  const units = U(); const done = units.filter(u => unitDone(u.unit)).length;
+  const totalDays = units.length * 5; const daysDone = units.reduce((a, u) => a + unitDays(u.unit), 0);
+  const next = units.find(u => !unitDone(u.unit));
+  const weak = Object.keys(S.ex).filter(k => S.ex[k] === "wrong").length;
+  const due = dueCards(1, 99).length;
+  const words = units.filter(u => unitStarted(u.unit)).reduce((a, u) => a + u.vocab.length, 0);
+  let h = `<h2>Salve! Welcome back.</h2><div class="lede">Ecclesiastical Latin, Level 1: <i>Tirocinium</i> ("apprenticeship")</div>
+  <div class="grid">
+    <div class="stat"><div class="big">${done}/${units.length}</div><div class="lbl">units complete</div></div>
+    <div class="stat"><div class="big">${daysDone}/${totalDays}</div><div class="lbl">daily sessions done</div></div>
+    <div class="stat"><div class="big">${words}</div><div class="lbl">words started (of ~${units.reduce((a, u) => a + u.vocab.length, 0)})</div></div>
+    <div class="stat"><div class="big">${due}</div><div class="lbl">flashcards due</div></div>
+    <div class="stat"><div class="big">${weak}</div><div class="lbl">exercises to retry</div></div>
+  </div>
+  <div class="bar" style="margin:18px 0"><div style="width:${Math.round(daysDone / totalDays * 100)}%"></div></div>`;
+  if (next) {
+    const d = [1, 2, 3, 4, 5].find(k => !(S.days["u" + next.unit] || [])[k]) || 1;
+    h += `<div class="card"><div class="small muted">Up next</div><h3 style="border:none;margin:4px 0">Unit ${next.unit}, Day ${d}: ${inline(next.title)}</h3>
+      <p>${inline(DAYS[d - 1][2])} · about 15–20 minutes</p><a class="btn pri" style="text-decoration:none" href="#unit/${next.unit}/${d}">Start today's session →</a></div>`;
+  } else h += `<div class="card"><h3 style="border:none">All 13 units done. Deo gratias!</h3><a class="btn pri" href="#exam" style="text-decoration:none">Take the Level 1 exam →</a></div>`;
+  h += `<h3>The whole level</h3><div class="tw"><table><thead><tr><th>#</th><th>Grammar</th><th>Anchor text</th><th>Progress</th></tr></thead><tbody>${units.map(u => `<tr><td>${u.unit}</td><td><a href="#unit/${u.unit}/1">${inline(u.grammarShort || u.title)}</a></td><td>${inline(u.anchor)}</td><td>${unitDone(u.unit) ? "✓ done" : unitDays(u.unit) + "/5"}</td></tr>`).join("")}</tbody></table></div>
+  <h3>Back up your progress</h3><p class="small muted">Progress is saved in this browser. Export a backup now and then, especially before clearing browser data or switching computers.</p>
+  <div class="toolbar"><button class="btn" onclick="exportProgress()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" style="display:none" onchange="importProgress(this)"></label><button class="btn bad" onclick="resetProgress()">Reset everything</button></div>`;
+  document.getElementById("main").innerHTML = h;
+}
+function download(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); a.download = name; a.click(); }
+function exportProgress() { download("latin-progress-backup.json", JSON.stringify(S, null, 1)); }
+function importProgress(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const o = JSON.parse(t); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, o); save(); route(); alert("Progress imported."); }).catch(() => alert("That file could not be read.")); }
+function resetProgress() { if (confirm("Erase all progress, answers and flashcard history? This cannot be undone.")) { localStorage.removeItem(KEY); location.reload(); } }
+
+/* ---------- flashcards (Leitner) ---------- */
+const INTERVAL = [0, 1, 2, 4, 8, 16, 32];
+function allCards(a, b) { const r = []; U().filter(u => u.unit >= a && u.unit <= b).forEach(u => u.vocab.forEach(v => r.push({ id: u.unit + "|" + v[0], unit: u.unit, lat: v[0], eng: v[2], say: v[1] }))); return r; }
+function dueCards(a, b) {
+  const now = Date.now();
+  return allCards(a, b).filter(c => { const st = S.cards[c.id]; if (!st) return unitStarted(c.unit); return st.due <= now; });
+}
+let FC = { a: 1, b: 1, dir: "le", mode: "due", queue: [], cur: null, flipped: false };
+function renderCards() {
+  const max = U().length;
+  if (!FC.init) { FC.b = Math.max(1, ...U().filter(u => unitStarted(u.unit)).map(u => u.unit), S.last || 1); FC.init = true; }
+  const opt = v => U().map(u => `<option ${u.unit === v ? "selected" : ""}>${u.unit}</option>`).join("");
+  let h = `<h2>Flashcards</h2><div class="lede">Spaced repetition: a card you know comes back after 1, 2, 4, 8, 16, then 32 days. A card you miss comes back today.</div>
+  <div class="toolbar">Units <select id="fa">${opt(FC.a)}</select> to <select id="fb">${opt(FC.b)}</select>
+   <select id="fdir"><option value="le" ${FC.dir === "le" ? "selected" : ""}>Latin → English</option><option value="el" ${FC.dir === "el" ? "selected" : ""}>English → Latin</option></select>
+   <select id="fmode"><option value="due" ${FC.mode === "due" ? "selected" : ""}>Due cards</option><option value="all" ${FC.mode === "all" ? "selected" : ""}>All cards (cram)</option></select>
+   <button class="btn pri" id="fstart">Start</button>
+   <button class="btn" id="fexp">Export for Anki</button></div>
+  <div id="fcbox"></div>`;
+  document.getElementById("main").innerHTML = h;
+  const sync = () => { FC.a = +fa.value; FC.b = +fb.value; FC.dir = fdir.value; FC.mode = fmode.value; if (FC.b < FC.a) FC.b = FC.a; };
+  const fa = document.getElementById("fa"), fb = document.getElementById("fb"), fdir = document.getElementById("fdir"), fmode = document.getElementById("fmode");
+  document.getElementById("fstart").onclick = () => { sync(); startCards(); };
+  document.getElementById("fexp").onclick = () => { sync(); download(`latin-units-${FC.a}-${FC.b}-anki.txt`, allCards(FC.a, FC.b).map(c => `${c.lat.replace(/\*/g, "")} ; ${c.eng.replace(/\*/g, "")}`).join("\n")); };
+  startCards();
+}
+function startCards() {
+  const list = FC.mode === "due" ? dueCards(FC.a, FC.b) : allCards(FC.a, FC.b);
+  FC.queue = list.sort(() => Math.random() - 0.5); FC.total = FC.queue.length; FC.right = 0; nextCard();
+}
+function nextCard() { FC.cur = FC.queue.shift() || null; FC.flipped = false; drawCard(); }
+function drawCard() {
+  const box = document.getElementById("fcbox"); if (!box) return;
+  if (!FC.cur) { box.innerHTML = `<div class="card fc"><div>${FC.total ? "Session complete. Bene!" : "No cards due in these units."}</div><div class="back small">${FC.total ? `${FC.right} of ${FC.total} known on first look.` : "Open a unit's Day 1 to add its words, choose \"All cards\", or widen the unit range."}</div></div>`; return; }
+  const c = FC.cur; const front = FC.dir === "le" ? c.lat : c.eng; const back = FC.dir === "le" ? c.eng : c.lat;
+  box.innerHTML = `<div class="small muted">${FC.queue.length + 1} left · Unit ${c.unit} · box ${(S.cards[c.id] || {}).box || 0}</div>
+   <div class="card fc" id="fcard"><div>${inline(front)}</div>${FC.flipped ? `<div class="back">${inline(back)}<br><span class="small">[${inline(c.say)}]</span> ${spk(headword(c.lat))}</div>` : `<div class="back small">click or press Space to flip</div>`}</div>
+   <div class="row" style="justify-content:center">${FC.flipped ? `<button class="btn bad" id="fagain">✗ Again (1)</button><button class="btn good" id="fgood">✓ Knew it (2)</button>` : `<button class="btn pri" id="fflip">Flip</button>`}</div>`;
+  document.getElementById("fcard").onclick = e => { if (e.target.closest(".spk")) return; FC.flipped = true; drawCard(); };
+  const fl = document.getElementById("fflip"); if (fl) fl.onclick = () => { FC.flipped = true; drawCard(); };
+  const ag = document.getElementById("fagain"); if (ag) ag.onclick = () => grade(false);
+  const gd = document.getElementById("fgood"); if (gd) gd.onclick = () => grade(true);
+}
+function grade(ok) {
+  const c = FC.cur; const st = S.cards[c.id] || { box: 0, due: 0 };
+  if (ok) { st.box = Math.min(st.box + 1, INTERVAL.length - 1); st.due = Date.now() + INTERVAL[st.box] * 864e5 - 36e5; FC.right++; }
+  else { st.box = 0; st.due = Date.now(); FC.queue.splice(Math.min(3, FC.queue.length), 0, c); }
+  S.cards[c.id] = st; save(); nextCard();
+}
+document.addEventListener("keydown", e => {
+  if (!location.hash.startsWith("#cards") || !FC.cur || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); if (!FC.flipped) { FC.flipped = true; drawCard(); } }
+  else if (FC.flipped && e.key === "1") grade(false); else if (FC.flipped && e.key === "2") grade(true);
+});
+
+/* ---------- review / quiz me ---------- */
+function renderReview() {
+  const weak = Object.keys(S.ex).filter(k => S.ex[k] === "wrong");
+  let h = `<h2>Quiz me</h2><div class="lede">Every exercise you marked "missed" comes back here until you get it right. Below that is a random mixed quiz from the units you've started.</div><h3>Weak spots (${weak.length})</h3>`;
+  if (!weak.length) h += `<p class="muted">Nothing to retry. Either you're doing very well or you haven't marked any answers yet.</p>`;
+  weak.forEach((id, i) => { const [un, n] = id.split("-").map(Number); const u = unitBy(un); const e = u && u.exercises[n - 1]; if (e) h += exCard(id, n, e.q, e.a, { label: `Unit ${un}: ${u.short || u.title}` }); });
+  const started = U().filter(u => unitStarted(u.unit));
+  h += `<h3>Mixed quiz</h3>`;
+  if (!started.length) h += `<p class="muted">Start a unit first.</p>`;
+  else {
+    const pool = []; started.forEach(u => u.exercises.forEach((e, i) => pool.push([u, i, e])));
+    pool.sort(() => Math.random() - .5).slice(0, 8).forEach(([u, i, e]) => h += exCard(`${u.unit}-${i + 1}`, i + 1, e.q, e.a, { label: `Unit ${u.unit}: ${u.short || u.title}` }));
+    h += `<p><button class="btn" onclick="renderReview()">New mixed quiz</button></p>`;
+  }
+  h += `<div class="card small"><strong>Want something fresh?</strong> In your chat with Claude, say <em>"Quiz me"</em> or <em>"More drills"</em> and mention your weak spots (Dashboard → Export progress if you want to share them).</div>`;
+  document.getElementById("main").innerHTML = h;
+}
+
+/* ---------- exam ---------- */
+function renderExam() {
+  const X = COURSE.exam; if (!X) return;
+  let h = `<h2>${inline(X.title)}</h2>${md(X.intro)}`; let tot = 0, earned = 0, allMarked = true;
+  X.sections.forEach((s, si) => {
+    let r = 0, n = s.items.length, marked = 0;
+    s.items.forEach((_, ii) => { const v = S.ex[`X${si}-${ii + 1}`]; if (v) marked++; if (v === "right") r++; });
+    if (marked < n) allMarked = false; tot += s.weight; earned += n ? r / n * s.weight : 0;
+    h += `<h3>${inline(s.name)} <span class="small muted">(${s.weight}% · ${r}/${n} marked right)</span></h3>${md(s.intro || "")}`;
+    s.items.forEach((it, ii) => h += exCard(`X${si}-${ii + 1}`, ii + 1, it.q, it.a));
+  });
+  const pct = Math.round(earned / tot * 100);
+  h += `<div class="card"><h3 style="border:none;margin-top:0">Your score: ${pct}%${allMarked ? "" : " (so far)"}</h3>
+   <p>${allMarked ? (pct >= 80 ? "<strong>Pass.</strong> Congratulations: you are ready for Level 2, <i>Profectus</i>." : "<strong>Not yet 80%.</strong> Go back over the items you missed (they're in Quiz me) and ask Claude for a remedial drill set.") : "Mark every item ✓ or ✗ to get your final score. Pass mark: 80%."}</p>
+   <p class="small muted">Paste your answers into the chat with Claude and say "grade my Level 1 exam" for detailed feedback and a weak-spot drill set.</p></div>`;
+  document.getElementById("main").innerHTML = h;
+}
+
+/* ---------- help ---------- */
+function renderHelp() {
+  document.getElementById("main").innerHTML = `<h2>How to use this course</h2>${md(`Each unit is **one lesson**, laid out as **five short daily sessions** (15–20 minutes each):
+
+| Day | Session |
+|---|---|
+| 1 | Review warm-up + new vocabulary |
+| 2 | Grammar (one or two concepts) |
+| 3 | Liturgical text spotlight |
+| 4 | Practice exercises (drill set A) |
+| 5 | Drill set B + "Listen for it at Mass" + flashcards |
+
+**Exercises:** type your answer in the box, click **Show answer**, then mark yourself honestly. Anything you mark ✗ goes to **Quiz me** until you get it right.
+
+**Flashcards:** a unit's words join your deck once you've started its Day 1. Do your due cards every day; it takes 3–5 minutes.
+
+**🔊 buttons** read Latin with your computer's Italian voice. That is close to Church pronunciation but not perfect: trust the respellings and the rules in Unit 1 over the robot.
+
+**Everything is saved in this browser** on this computer. Use Dashboard → Export progress to keep a backup.
+
+### Commands to use in your chat with Claude
+- **"Next lesson"**: you have the whole of Level 1 here already; use this for Level 2 when you get there.
+- **"More drills"**: an extra exercise set on your current unit
+- **"Quiz me"**: mixed review weighted toward weak spots (also built in here)
+- **"Explain again"**: reteach a concept a different way
+- **"Level exam"**: grading and feedback on the exam in this app
+- **"Where am I?"**: progress through the syllabus
+- **"Mass prep"**: the Latin you're likely to hear this Sunday
+
+### Sources
+Mass texts: *Missale Romanum*, editio typica tertia (2002/2008), with 1962 differences noted. Psalms and Gospels: Clementine Vulgate unless noted. Chant: *Liber Usualis* / *Graduale Romanum*. Check sacred texts against a hand missal if in doubt.`)}`;
+}
+
+/* ---------- events & routing ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-show],[data-mark],[data-toggle],[data-go],[data-copy],[data-dl],.spk"); if (!t) return;
+  if (t.classList.contains("spk")) return speak(t.dataset.say);
+  if (t.dataset.show) { const a = document.getElementById("ans-" + t.dataset.show); a.classList.toggle("hidden"); t.textContent = a.classList.contains("hidden") ? "Show answer" : "Hide answer"; }
+  if (t.dataset.toggle) { const a = document.getElementById(t.dataset.toggle); a.classList.toggle("hidden"); t.textContent = a.classList.contains("hidden") ? "Show answer" : "Hide answer"; }
+  if (t.dataset.mark) {
+    const id = t.dataset.mark; S.ex[id] = S.ex[id] === t.dataset.v ? undefined : t.dataset.v; if (!S.ex[id]) delete S.ex[id]; save();
+    t.parentNode.querySelectorAll("[data-mark]").forEach(b => b.classList.toggle("sel", S.ex[id] === b.dataset.v));
+    if (location.hash.startsWith("#exam")) renderExam();
+  }
+  if (t.dataset.go) location.hash = t.dataset.go;
+  if (t.dataset.copy) { navigator.clipboard.writeText(cardsText(unitBy(+t.dataset.copy))).then(() => t.textContent = "Copied ✓"); }
+  if (t.dataset.dl) download(`latin-unit-${t.dataset.dl}-flashcards.txt`, cardsText(unitBy(+t.dataset.dl)));
+});
+document.addEventListener("input", e => { if (e.target.dataset.ans) { S.ans[e.target.dataset.ans] = e.target.value; save(); } });
+document.addEventListener("change", e => {
+  if (e.target.dataset.day) {
+    const [u, d] = e.target.dataset.day.split("-").map(Number); const k = "u" + u; S.days[k] = S.days[k] || []; S.days[k][d] = e.target.checked; save(); renderNav("u" + u);
+    document.querySelectorAll(".tab").forEach(b => { if (b.dataset.go === `#unit/${u}/${d}`) b.innerHTML = b.innerHTML.replace(/ ✓$/, "") + (e.target.checked ? " ✓" : ""); });
+  }
+});
+function route() {
+  const h = location.hash.replace(/^#/, "") || "home"; const p = h.split("/");
+  document.getElementById("nav").classList.remove("open");
+  if (p[0] === "unit") { const n = +p[1], d = p[2] === undefined ? ([1, 2, 3, 4, 5].find(k => !(S.days["u" + n] || [])[k]) || 1) : +p[2]; renderNav("u" + n); renderUnit(n, d); }
+  else if (p[0] === "cards") { renderNav("cards"); renderCards(); }
+  else if (p[0] === "review") { renderNav("review"); renderReview(); }
+  else if (p[0] === "exam") { renderNav("exam"); renderExam(); }
+  else if (p[0] === "help") { renderNav("help"); renderHelp(); }
+  else { renderNav("home"); renderHome(); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
