@@ -1,0 +1,123 @@
+/* Hymnal: Our Lady and the Holy Spirit. English: literal translations made for this course. */
+HYMNS.push(
+{ id: "ave-maria", cat: "Our Lady", title: "Ave Maria", english: "Hail Mary",
+  when: "The Rosary, the Angelus, and many Marian devotions.",
+  source: "From Luke 1:28 and 1:42, with the Church's petition added (fixed in the 16th century).",
+  parts: [{ l: "Ave Maria", t: [
+    ["Ave María, grátia plena, Dóminus tecum.", "Hail Mary, full of grace, the Lord is with you."],
+    ["Benedícta tu in muliéribus,", "Blessed are you among women,"],
+    ["et benedíctus fructus ventris tui, Iesus.", "and blessed is the fruit of your womb, Jesus."],
+    ["Sancta María, Mater Dei,", "Holy Mary, Mother of God,"],
+    ["ora pro nobis peccatóribus,", "pray for us sinners,"],
+    ["nunc et in hora mortis nostrae. Amen.", "now and at the hour of our death. Amen."]] }] },
+
+{ id: "salve-regina", cat: "Our Lady", title: "Salve Regina", english: "Hail, holy Queen",
+  when: "Marian antiphon at Compline from Trinity Sunday to Advent (in the Liturgy of the Hours it may be sung at any time outside Eastertide); after the Rosary.",
+  author: "11th century; often attributed to Hermann of Reichenau.", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [{ l: "Antiphon", t: [
+    ["Salve, Regína, Mater misericórdiae;", "Hail, Queen, Mother of mercy;"],
+    ["vita, dulcédo et spes nostra, salve.", "our life, our sweetness and our hope, hail."],
+    ["Ad te clamámus, éxsules fílii Hevae.", "To you we cry, exiled children of Eve."],
+    ["Ad te suspirámus, geméntes et flentes", "To you we sigh, mourning and weeping"],
+    ["in hac lacrimárum valle.", "in this valley of tears."],
+    ["Eia ergo, advocáta nostra,", "Come then, our advocate,"],
+    ["illos tuos misericórdes óculos ad nos convérte.", "turn those merciful eyes of yours toward us."],
+    ["Et Iesum, benedíctum fructum ventris tui,", "And Jesus, the blessed fruit of your womb,"],
+    ["nobis post hoc exsílium osténde.", "show us after this exile."],
+    ["O clemens, O pia, O dulcis Virgo María.", "O clement, O loving, O sweet Virgin Mary."]] }] },
+
+{ id: "alma-redemptoris", cat: "Our Lady", title: "Alma Redemptoris Mater", english: "Loving Mother of the Redeemer",
+  when: "Marian antiphon at Compline from Advent to the Presentation (February 2).",
+  author: "Attributed to Hermann of Reichenau (11th century).", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [{ l: "Antiphon", t: [
+    ["Alma Redemptóris Mater, quae pérvia caeli", "Loving Mother of the Redeemer, who remain the open gate of heaven"],
+    ["porta manes, et stella maris,", "and star of the sea,"],
+    ["succúrre cadénti, súrgere qui curat, pópulo:", "help your falling people who strive to rise:"],
+    ["tu quae genuísti, natúra miránte,", "you who, while nature marveled,"],
+    ["tuum sanctum Genitórem,", "gave birth to your holy Creator,"],
+    ["Virgo prius ac postérius,", "Virgin before and after,"],
+    ["Gabriélis ab ore sumens illud Ave,", "receiving that Ave from Gabriel's lips,"],
+    ["peccatórum miserére.", "have mercy on sinners."]] }] },
+
+{ id: "ave-regina", cat: "Our Lady", title: "Ave Regina caelorum", english: "Hail, Queen of heaven",
+  when: "Marian antiphon at Compline from February 2 until Holy Week.",
+  author: "12th century or earlier.", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [{ l: "Antiphon", t: [
+    ["Ave, Regína caelórum,", "Hail, Queen of heaven,"],
+    ["ave, Dómina Angelórum:", "hail, Lady of the angels:"],
+    ["salve, radix, salve, porta,", "hail, root; hail, gate,"],
+    ["ex qua mundo lux est orta:", "from which light has risen on the world:"],
+    ["Gaude, Virgo gloriósa,", "Rejoice, glorious Virgin,"],
+    ["super omnes speciósa,", "beautiful above all;"],
+    ["vale, o valde decóra,", "farewell, O most fair,"],
+    ["et pro nobis Christum exóra.", "and plead with Christ for us."]] }] },
+
+{ id: "regina-caeli", cat: "Easter", title: "Regina caeli", english: "Queen of heaven, rejoice",
+  when: "Marian antiphon at Compline in Eastertide; it replaces the Angelus from Easter to Pentecost.",
+  author: "12th century or earlier.", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [
+    { l: "Antiphon", t: [
+      ["Regína caeli, laetáre, allelúia.", "Queen of heaven, rejoice, alleluia."],
+      ["Quia quem meruísti portáre, allelúia,", "For he whom you were worthy to bear, alleluia,"],
+      ["resurréxit, sicut dixit, allelúia.", "has risen, as he said, alleluia."],
+      ["Ora pro nobis Deum, allelúia.", "Pray to God for us, alleluia."]] },
+    { l: "Versicle and prayer", t: [
+      ["V. Gaude et laetáre, Virgo María, allelúia.", "V. Rejoice and be glad, Virgin Mary, alleluia."],
+      ["R. Quia surréxit Dóminus vere, allelúia.", "R. For the Lord has truly risen, alleluia."],
+      ["Orémus. Deus, qui per resurrectiónem Fílii tui, Dómini nostri Iesu Christi,", "Let us pray. O God, who through the resurrection of your Son, our Lord Jesus Christ,"],
+      ["mundum laetificáre dignátus es:", "were pleased to gladden the world,"],
+      ["praesta, quaésumus, ut per eius Genetrícem Vírginem Maríam", "grant, we pray, that through his Mother, the Virgin Mary,"],
+      ["perpétuae capiámus gáudia vitae.", "we may obtain the joys of everlasting life."],
+      ["Per eúndem Christum Dóminum nostrum. Amen.", "Through the same Christ our Lord. Amen."]] }] },
+
+{ id: "ave-maris-stella", cat: "Our Lady", title: "Ave maris stella", english: "Hail, star of the sea",
+  when: "Vespers hymn on feasts of Our Lady.",
+  author: "Anonymous, 9th century or earlier.", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [
+    { l: "1", t: [["Ave, maris stella,", "Hail, star of the sea,"], ["Dei Mater alma,", "loving Mother of God,"], ["atque semper Virgo,", "and ever Virgin,"], ["felix caeli porta.", "happy gate of heaven."]] },
+    { l: "2", t: [["Sumens illud Ave", "Receiving that Ave"], ["Gabriélis ore,", "from Gabriel's lips,"], ["funda nos in pace,", "establish us in peace,"], ["mutans Hevae nomen.", "reversing Eve's name."]] },
+    { l: "3", t: [["Solve vincla reis,", "Loose the bonds of the guilty,"], ["profer lumen caecis,", "bring light to the blind,"], ["mala nostra pelle,", "drive away our evils,"], ["bona cuncta posce.", "ask for every good."]] },
+    { l: "4", t: [["Monstra te esse matrem:", "Show yourself a mother:"], ["sumat per te preces,", "may he receive our prayers through you"], ["qui pro nobis natus", "who, born for us,"], ["tulit esse tuus.", "deigned to be yours."]] },
+    { l: "5", t: [["Virgo singuláris,", "Virgin beyond compare,"], ["inter omnes mitis,", "meek above all others,"], ["nos culpis solútos", "freed from our sins,"], ["mites fac et castos.", "make us meek and chaste."]] },
+    { l: "6", t: [["Vitam praesta puram,", "Grant us a pure life,"], ["iter para tutum:", "prepare a safe road,"], ["ut vidéntes Iesum,", "so that, seeing Jesus,"], ["semper collaetémur.", "we may rejoice together for ever."]] },
+    { l: "7", t: [["Sit laus Deo Patri,", "Praise be to God the Father,"], ["summo Christo decus,", "glory to Christ most high,"], ["Spirítui Sancto,", "and to the Holy Spirit:"], ["tribus honor unus. Amen.", "to the three, one honor. Amen."]] }],
+  notes: "***Mutans Hevae nomen***: *Ave* reverses *Eva* (Eve). Gabriel's greeting to Mary begins to undo Eve's fall." },
+
+{ id: "sub-tuum", cat: "Our Lady", title: "Sub tuum praesidium", english: "We fly to your protection",
+  when: "A Marian antiphon; the oldest known prayer to Mary (a Greek version survives on a papyrus of the 3rd or 4th century).",
+  source: "*Breviarium Romanum*; the Latin form of the Roman Rite.",
+  parts: [{ l: "Antiphon", t: [
+    ["Sub tuum praesídium confúgimus, sancta Dei Génetrix.", "We fly to your protection, holy Mother of God."],
+    ["Nostras deprecatiónes ne despícias in necessitátibus,", "Do not despise our prayers in our needs,"],
+    ["sed a perículis cunctis líbera nos semper,", "but always deliver us from all dangers,"],
+    ["Virgo gloriósa et benedícta.", "glorious and blessed Virgin."]] }] },
+
+{ id: "veni-creator", cat: "The Holy Spirit", title: "Veni Creator Spiritus", english: "Come, Creator Spirit",
+  when: "Pentecost (at Vespers; in the EF also at Terce); ordinations, confirmations, councils, the election of a Pope, and the start of any great undertaking.",
+  author: "Attributed to Rabanus Maurus (9th century).", source: "*Breviarium Romanum*; *Liber Usualis*.",
+  parts: [
+    { l: "1", t: [["Veni, Creátor Spíritus,", "Come, Creator Spirit,"], ["mentes tuórum vísita,", "visit the minds of your own;"], ["imple supérna grátia,", "fill with grace from on high"], ["quae tu creásti péctora.", "the hearts that you have made."]] },
+    { l: "2", t: [["Qui díceris Paráclitus,", "You who are called the Comforter,"], ["altíssimi donum Dei,", "gift of God most high,"], ["fons vivus, ignis, cáritas,", "living spring, fire, love,"], ["et spiritális únctio.", "and anointing of the soul."]] },
+    { l: "3", t: [["Tu septifórmis múnere,", "You, sevenfold in your gifts,"], ["dígitus patérnae déxterae,", "finger of the Father's right hand,"], ["tu rite promíssum Patris,", "you, the Father's solemn promise,"], ["sermóne ditans gúttura.", "enriching our throats with speech."]] },
+    { l: "4", t: [["Accénde lumen sénsibus,", "Kindle a light in our senses,"], ["infúnde amórem córdibus,", "pour love into our hearts,"], ["infírma nostri córporis", "the weakness of our body"], ["virtúte firmans pérpeti.", "strengthening with your lasting power."]] },
+    { l: "5", t: [["Hostem repéllas lóngius,", "Drive the enemy far away,"], ["pacémque dones prótinus:", "and grant us peace at once;"], ["ductóre sic te praévio", "with you as our guide going before us,"], ["vitémus omne nóxium.", "may we avoid all that is harmful."]] },
+    { l: "6", t: [["Per te sciámus da Patrem,", "Grant that through you we may know the Father"], ["noscámus atque Fílium,", "and know the Son,"], ["teque utriúsque Spíritum", "and you, the Spirit of both,"], ["credámus omni témpore.", "may we believe at all times."]] },
+    { l: "7", t: [["Deo Patri sit glória,", "To God the Father be glory,"], ["et Fílio, qui a mórtuis", "and to the Son, who rose"], ["surréxit, ac Paráclito,", "from the dead, and to the Comforter,"], ["in saeculórum saécula. Amen.", "for ages of ages. Amen."]] }],
+  notes: "The *Liturgia Horarum* reads *Qui Paraclitus diceris* in stanza 2. Older books end with a different doxology: *Sit laus Patri cum Filio, Sancto simul Paraclito, nobisque mittat Filius charisma Sancti Spiritus.*" },
+
+{ id: "veni-sancte", cat: "The Holy Spirit", title: "Veni Sancte Spiritus", english: "Come, Holy Spirit (the Golden Sequence)",
+  when: "The Sequence of Pentecost: required on the day in the OF; said every day of the Pentecost octave in the EF.",
+  author: "Attributed to Stephen Langton (about 1200).", source: "*Missale Romanum* (2002/2008); the same in 1962.",
+  parts: [
+    { l: "1", t: [["Veni, Sancte Spíritus,", "Come, Holy Spirit,"], ["et emítte caélitus", "and send from heaven"], ["lucis tuae rádium.", "the ray of your light."]] },
+    { l: "2", t: [["Veni, pater páuperum,", "Come, father of the poor,"], ["veni, dator múnerum,", "come, giver of gifts,"], ["veni, lumen córdium.", "come, light of hearts."]] },
+    { l: "3", t: [["Consolátor óptime,", "Best of comforters,"], ["dulcis hospes ánimae,", "sweet guest of the soul,"], ["dulce refrigérium.", "sweet refreshment."]] },
+    { l: "4", t: [["In labóre réquies,", "In toil, rest;"], ["in aestu tempéries,", "in heat, cool relief;"], ["in fletu solácium.", "in tears, comfort."]] },
+    { l: "5", t: [["O lux beatíssima,", "O most blessed light,"], ["reple cordis íntima", "fill the inmost hearts"], ["tuórum fidélium.", "of your faithful."]] },
+    { l: "6", t: [["Sine tuo númine,", "Without your divine power"], ["nihil est in hómine,", "there is nothing in man,"], ["nihil est innóxium.", "nothing that is harmless."]] },
+    { l: "7", t: [["Lava quod est sórdidum,", "Wash what is soiled,"], ["riga quod est áridum,", "water what is dry,"], ["sana quod est sáucium.", "heal what is wounded."]] },
+    { l: "8", t: [["Flecte quod est rígidum,", "Bend what is stiff,"], ["fove quod est frígidum,", "warm what is cold,"], ["rege quod est dévium.", "guide what has strayed."]] },
+    { l: "9", t: [["Da tuis fidélibus,", "Give to your faithful,"], ["in te confidéntibus,", "who trust in you,"], ["sacrum septenárium.", "the sacred sevenfold gift."]] },
+    { l: "10", t: [["Da virtútis méritum,", "Give the reward of virtue,"], ["da salútis éxitum,", "give a saving end,"], ["da perénne gáudium. Amen. Allelúia.", "give everlasting joy. Amen. Alleluia."]] }],
+  notes: "In the OF the Sequence ends at *gaudium*; *Amen. Alleluia* is sung in the EF and in many chant books." }
+);

@@ -38,6 +38,7 @@
     return String(s)
       .replace(/[VR]\.\s/g, "")
       .replace(/[ǽæ]/g, "è").replace(/[ǼÆ]/g, "È").replace(/œ/g, "e").replace(/Œ/g, "E")
+      .replace(/aé/g, "é").replace(/Aé/g, "É").replace(/oé/g, "é").replace(/oe/g, "e").replace(/Oe/g, "E")
       .replace(/ae/g, "e").replace(/Ae/g, "E").replace(/AE/g, "E")
       .replace(/\bmihi\b/gi, m => m[0] === "M" ? "Michi" : "michi").replace(/\bnihil\b/gi, m => m[0] === "N" ? "Nichil" : "nichil")
       .replace(/([^stxSTX])ti(?=[aeiouàèéìíòóùú])/g, "$1zi")
